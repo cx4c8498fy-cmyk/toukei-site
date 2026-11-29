@@ -64,13 +64,33 @@ export function getArchives(articles: Article[]): Archive[] {
 }
 
 export function getRelatedArticles(entry: Article, articles: Article[]) {
+  const learningSection = entry.collection === 'theory' ? 'exercises' : 'theory';
   const references = (from: Article, to: Article) => from.data.related.some(
     ({ section, id }) => section === to.collection && id === to.id,
   );
-  const otherArticles = articles.filter((item) => articlePath(item) !== articlePath(entry));
-  const linked = otherArticles.filter((item) => references(entry, item) || references(item, entry));
-  const sameTopic = otherArticles.filter((item) => entry.data.topic && item.data.topic === entry.data.topic && !linked.includes(item));
-  return [...linked, ...sameTopic].slice(0, Math.max(linked.length, 4));
+  const tags = new Set(entry.data.tags);
+  const matches = articles
+    .filter((item) => item.collection !== entry.collection || item.id !== entry.id)
+    .map((item) => ({
+      item,
+      linked: references(entry, item) || references(item, entry),
+      sharedTags: item.data.tags.filter((tag) => tags.has(tag)).length,
+      sameTopic: Boolean(entry.data.topic && item.data.topic === entry.data.topic),
+    }))
+    .filter(({ linked, sharedTags, sameTopic }) => linked || sharedTags > 0 || sameTopic)
+    .sort((a, b) =>
+      Number(b.linked) - Number(a.linked)
+      || b.sharedTags - a.sharedTags
+      || Number(b.sameTopic) - Number(a.sameTopic),
+    );
+
+  function select(isLearning: boolean) {
+    const group = matches.filter(({ item }) => (item.collection === learningSection) === isLearning);
+    const explicitCount = group.filter(({ linked }) => linked).length;
+    return group.slice(0, Math.max(explicitCount, 4)).map(({ item }) => item);
+  }
+
+  return { learning: select(true), other: select(false) };
 }
 
 export function articleLabel(entry: Article) {

@@ -12,15 +12,18 @@ interface Props {
   articles: Article[];
 }
 const { entry, articles } = Astro.props;
-const { title, description, publishedDate, updatedDate } = entry.data;
+const { title, description, publishedDate, updatedDate, tags, pdf } = entry.data;
+
+// Astro's glob loader logs Markdown render errors and leaves the rendered entry empty.
+if (entry.filePath?.endsWith('.md') && !entry.rendered) {
+  throw new Error(`教材を描画できませんでした: ${entry.filePath}`);
+}
+
 const { Content, headings } = await render(entry);
 const category = catalogs[entry.collection];
 const toc = headings.filter(({ depth }) => depth === 2 || depth === 3);
-const related = getRelatedArticles(entry, articles);
+const { learning: primaryRelated, other: otherRelated } = getRelatedArticles(entry, articles);
 const linkedHeading = entry.collection === 'theory' ? '関連問題' : '関連理論';
-const linkedSection = entry.collection === 'theory' ? 'exercises' : 'theory';
-const primaryRelated = related.filter(({ collection }) => collection === linkedSection);
-const otherRelated = related.filter(({ collection }) => collection !== linkedSection);
 const canonicalPath = articlePath(entry);
 const schema = {
   '@context': 'https://schema.org',
@@ -32,6 +35,7 @@ const schema = {
   image: [new URL('/images/ogp.png', Astro.site).href],
   datePublished: publishedDate,
   dateModified: updatedDate ?? publishedDate,
+  keywords: tags.length > 0 ? tags.join(', ') : undefined,
   author: { '@type': 'Organization', name: siteName, url: new URL('/about/', Astro.site).href },
 };
 ---
@@ -49,6 +53,11 @@ const schema = {
       </div>
       <h1>{title}</h1>
       <p>{description}</p>
+      {tags.length > 0 && (
+        <ul class="article-tags" aria-label="タグ">
+          {tags.map((tag) => <li><span class="pill">{tag}</span></li>)}
+        </ul>
+      )}
       <div class="article-dates">
         <span>公開 <time datetime={publishedDate}>{formatDate(publishedDate)}</time></span>
         {updatedDate && <span>更新 <time datetime={updatedDate}>{formatDate(updatedDate)}</time></span>}
@@ -56,7 +65,7 @@ const schema = {
     </div>
   </div>
   <div class="container article-grid">
-    {(toc.length > 0 || related.length > 0) && (
+    {(toc.length > 0 || primaryRelated.length > 0 || otherRelated.length > 0) && (
       <aside class="toc-wrap">
         <nav class="toc" aria-label="記事の目次">
           <h2>目次</h2>
@@ -72,6 +81,7 @@ const schema = {
     )}
     <article class="prose article-body">
       <Content />
+      {pdf && <p><a href={`/pdf/${pdf}`} type="application/pdf">元のPDFを開く</a></p>}
       {primaryRelated.length > 0 && (
         <section aria-labelledby="related-learning" class="article-related">
           <h2 id="related-learning">{linkedHeading}</h2>

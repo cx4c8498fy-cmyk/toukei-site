@@ -9,18 +9,19 @@ import { catalogPath, catalogs, navigation } from '../lib/site';
 
 const articles = await getPublishedArticles();
 const featured = articles.filter((entry) => entry.data.featured).slice(0, 3);
+const title = '統計検定1級の対策教材';
+const description = '理論解説・オリジナル問題・過去問解説を無料公開。';
 const density = katex.renderToString(String.raw`f(x) = \frac{1}{\sqrt{2\pi}}\, e^{-x^2/2}`, { throwOnError: true });
 ---
-<Base title="統計検定1級の無料学習サイト" description="統計検定1級を無料で学べる教材サイト。理論解説、ヒント・詳細解答付きのオリジナル問題、過去問解説、受験ガイドをまとめています。">
+<Base {title} {description}>
   <section class="hero" aria-labelledby="hero-title">
     <div class="container hero-inner">
       <div class="hero-copy">
-        <p class="hero-label">無料で学べる統計教材</p>
-        <h1 id="hero-title">統計検定1級を、<br /><em>理論から学ぶ。</em></h1>
-        <p class="hero-description">公式の導出を読み、オリジナル問題で理解を確かめる。<br class="hero-break" />統計検定1級の論述対策を、自分のペースで進められます。</p>
+        <h1 id="hero-title">{title}</h1>
+        <p class="hero-description">{description}</p>
         <div class="hero-actions">
-          <a class="button button--primary" href="/theory/">理論解説を読む</a>
-          <a class="button button--outline" href="/exercises/">演習問題に挑戦</a>
+          <a class="button button--primary" href="/exercises/">問題を解く</a>
+          <a class="button button--outline" href="/theory/">理論を学ぶ</a>
         </div>
       </div>
       <figure class="hero-figure">

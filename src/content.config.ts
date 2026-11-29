@@ -11,6 +11,8 @@ const base = z.object({
   updatedDate: z.iso.date().optional(),
   featured: z.boolean().default(false),
   draft: z.boolean().default(false),
+  tags: z.array(z.string().trim().min(1)).default([]).transform((tags) => [...new Set(tags)]),
+  pdf: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*\.pdf$/).optional(),
   related: z.array(z.object({ section: z.enum(sections), id: slug })).default([]),
 });
 
