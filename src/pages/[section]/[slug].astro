@@ -1,0 +1,17 @@
+---
+import ArticleLayout from '../../layouts/Article.astro';
+import { getPublishedArticles } from '../../lib/articles';
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+
+export const getStaticPaths = (async () => {
+  const articles = await getPublishedArticles();
+  return articles.map((entry) => ({
+    params: { section: entry.collection, slug: entry.id },
+    props: { entry, articles },
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { entry, articles } = Astro.props;
+---
+<ArticleLayout {entry} {articles} />

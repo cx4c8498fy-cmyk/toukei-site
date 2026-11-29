@@ -1,0 +1,77 @@
+---
+import katex from 'katex';
+import 'katex/dist/katex.min.css';
+import ArticleList from '../components/ArticleList.astro';
+import Icon from '../components/Icon.astro';
+import Base from '../layouts/Base.astro';
+import { getPublishedArticles } from '../lib/articles';
+import { catalogPath, catalogs, navigation } from '../lib/site';
+
+const articles = await getPublishedArticles();
+const featured = articles.filter((entry) => entry.data.featured).slice(0, 3);
+const density = katex.renderToString(String.raw`f(x) = \frac{1}{\sqrt{2\pi}}\, e^{-x^2/2}`, { throwOnError: true });
+---
+<Base title="統計検定1級の無料学習サイト" description="統計検定1級を無料で学べる教材サイト。理論解説、ヒント・詳細解答付きのオリジナル問題、過去問解説、受験ガイドをまとめています。">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="hero-label">無料で学べる統計教材</p>
+        <h1 id="hero-title">統計検定1級を、<br /><em>理論から学ぶ。</em></h1>
+        <p class="hero-description">公式の導出を読み、オリジナル問題で理解を確かめる。<br class="hero-break" />統計検定1級の論述対策を、自分のペースで進められます。</p>
+        <div class="hero-actions">
+          <a class="button button--primary" href="/theory/">理論解説を読む</a>
+          <a class="button button--outline" href="/exercises/">演習問題に挑戦</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <figcaption>
+          <div>
+            <p>確率密度関数</p>
+            <h2>標準正規分布</h2>
+          </div>
+          <span class="figure-distribution">N(0, 1)</span>
+        </figcaption>
+        <img src="/images/normal-density.png" alt="x＝0を中心に左右対称な標準正規分布のグラフ。x＝0で確率密度は約0.399。" width="900" height="382" fetchpriority="high" />
+        <div class="figure-formula" set:html={density} />
+      </figure>
+    </div>
+  </section>
+
+  <div class="container home-content">
+    <section class="home-section" aria-labelledby="category-title">
+      <div class="section-heading">
+        <h2 id="category-title">学習カテゴリ</h2>
+        <p>理論の理解から本番対策まで、学習の目的に合った教材を選べます。</p>
+      </div>
+      <ul class="category-grid">
+        {navigation.map((key) => {
+          const catalog = catalogs[key];
+          return (
+            <li>
+              <a class="category-card" href={catalogPath(key)}>
+                <Icon name={catalog.icon} tone={catalog.tone} />
+                <h3>{catalog.title}</h3>
+                <p>{catalog.summary}</p>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+
+    <div class="home-reading">
+      <section class="home-section" aria-labelledby="recent-title">
+        <div class="section-heading"><h2 id="recent-title">新着記事</h2></div>
+        {articles.length > 0 ? <ArticleList articles={articles.slice(0, 5)} compact /> : <p class="muted">公開済みの記事はありません。</p>}
+      </section>
+      <section class="home-section" aria-labelledby="featured-title">
+        <div class="section-heading"><h2 id="featured-title">おすすめ教材</h2></div>
+        {featured.length > 0 && <ArticleList articles={featured} compact />}
+        <a class="guide-link" href="/guide/#ロードマップ">
+          <Icon name="compass" tone="sky" />
+          <span><strong>統計検定1級の学習ロードマップ</strong><small>試験形式と学習の進め方を確認する</small></span>
+        </a>
+      </section>
+    </div>
+  </div>
+</Base>

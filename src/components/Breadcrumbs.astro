@@ -1,0 +1,29 @@
+---
+export interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: Crumb[];
+}
+const items = [{ label: 'ホーム', href: '/' }, ...Astro.props.items];
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map(({ label, href }, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: label,
+    item: new URL(href ?? Astro.url.pathname, Astro.site).href,
+  })),
+};
+---
+<nav class="breadcrumbs" aria-label="パンくずリスト">
+  <ol>
+    {items.map(({ label, href }) => (
+      <li>{href ? <a href={href}>{label}</a> : <span aria-current="page">{label}</span>}</li>
+    ))}
+  </ol>
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(structuredData).replaceAll('<', '\\u003c')} />

@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+import { articleLabel, articleMetadata, articlePath, type Article } from '../lib/articles';
+import { catalogs, formatDate } from '../lib/site';
+
+interface Props {
+  articles: Article[];
+  compact?: boolean;
+}
+const { articles, compact = false } = Astro.props;
+---
+<ul class:list={['article-list', { 'article-list--compact': compact }]}>
+  {articles.map((entry) => {
+    const category = catalogs[entry.collection];
+    return (
+      <li>
+        <a class="article-row" href={articlePath(entry)}>
+          <Icon name={category.icon} tone={category.tone} />
+          <div class="article-row-copy">
+            <div class="article-row-meta">
+              <span class:list={['pill', `pill--${category.tone}`]}>{articleLabel(entry)}</span>
+              {!compact && articleMetadata(entry).map((label) => <span>{label}</span>)}
+            </div>
+            <h3>{entry.data.title}</h3>
+            {!compact && <p>{entry.data.description}</p>}
+          </div>
+          <time datetime={entry.data.publishedDate}>{formatDate(entry.data.publishedDate)}</time>
+        </a>
+      </li>
+    );
+  })}
+</ul>

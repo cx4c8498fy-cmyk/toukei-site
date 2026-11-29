@@ -1,0 +1,89 @@
+---
+import 'katex/dist/katex.min.css';
+import ArticleList from '../components/ArticleList.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { articleMetadata, articlePath, getRelatedArticles, type Article } from '../lib/articles';
+import { catalogPath, catalogs, formatDate, siteName } from '../lib/site';
+import { render } from 'astro:content';
+import Base from './Base.astro';
+
+interface Props {
+  entry: Article;
+  articles: Article[];
+}
+const { entry, articles } = Astro.props;
+const { title, description, publishedDate, updatedDate } = entry.data;
+const { Content, headings } = await render(entry);
+const category = catalogs[entry.collection];
+const toc = headings.filter(({ depth }) => depth === 2 || depth === 3);
+const related = getRelatedArticles(entry, articles);
+const linkedHeading = entry.collection === 'theory' ? '関連問題' : '関連理論';
+const linkedSection = entry.collection === 'theory' ? 'exercises' : 'theory';
+const primaryRelated = related.filter(({ collection }) => collection === linkedSection);
+const otherRelated = related.filter(({ collection }) => collection !== linkedSection);
+const canonicalPath = articlePath(entry);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  mainEntityOfPage: new URL(canonicalPath, Astro.site).href,
+  inLanguage: 'ja',
+  image: [new URL('/images/ogp.png', Astro.site).href],
+  datePublished: publishedDate,
+  dateModified: updatedDate ?? publishedDate,
+  author: { '@type': 'Organization', name: siteName, url: new URL('/about/', Astro.site).href },
+};
+---
+<Base {title} {description} {canonicalPath} type="article" {publishedDate} {updatedDate}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />
+  <div class="page-head article-head">
+    <div class="container">
+      <Breadcrumbs items={[
+        { label: category.title, href: catalogPath(entry.collection) },
+        { label: title },
+      ]} />
+      <div class="article-header-meta">
+        <span class:list={['pill', `pill--${category.tone}`]}>{category.title}</span>
+        {articleMetadata(entry).map((value) => <span>{value}</span>)}
+      </div>
+      <h1>{title}</h1>
+      <p>{description}</p>
+      <div class="article-dates">
+        <span>公開 <time datetime={publishedDate}>{formatDate(publishedDate)}</time></span>
+        {updatedDate && <span>更新 <time datetime={updatedDate}>{formatDate(updatedDate)}</time></span>}
+      </div>
+    </div>
+  </div>
+  <div class="container article-grid">
+    {(toc.length > 0 || related.length > 0) && (
+      <aside class="toc-wrap">
+        <nav class="toc" aria-label="記事の目次">
+          <h2>目次</h2>
+          <ol>
+            {toc.map(({ depth, slug, text }) => (
+              <li class:list={{ 'toc-subheading': depth === 3 }}><a href={`#${slug}`}>{text}</a></li>
+            ))}
+            {primaryRelated.length > 0 && <li><a href="#related-learning">{linkedHeading}</a></li>}
+            {otherRelated.length > 0 && <li><a href="#related-articles">関連記事</a></li>}
+          </ol>
+        </nav>
+      </aside>
+    )}
+    <article class="prose article-body">
+      <Content />
+      {primaryRelated.length > 0 && (
+        <section aria-labelledby="related-learning" class="article-related">
+          <h2 id="related-learning">{linkedHeading}</h2>
+          <ArticleList articles={primaryRelated} compact />
+        </section>
+      )}
+      {otherRelated.length > 0 && (
+        <section aria-labelledby="related-articles" class="article-related">
+          <h2 id="related-articles">関連記事</h2>
+          <ArticleList articles={otherRelated} compact />
+        </section>
+      )}
+    </article>
+  </div>
+</Base>

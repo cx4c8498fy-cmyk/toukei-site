@@ -1,0 +1,10 @@
+---
+interface Props {
+  name: 'brand' | 'book' | 'pencil' | 'archive' | 'compass';
+  tone?: 'blue' | 'teal' | 'indigo' | 'sky';
+}
+const { name, tone = 'blue' } = Astro.props;
+---
+<span class:list={['icon-tile', `icon-tile--${tone}`, { 'icon-tile--brand': name === 'brand' }]} aria-hidden="true">
+  <img src={`/images/icon-${name}.png`} alt="" width="24" height="24" />
+</span>

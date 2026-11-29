@@ -1,0 +1,78 @@
+---
+import ArticleList from '../components/ArticleList.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import { archivePath, type Archive, type Article } from '../lib/articles';
+import { catalogPath, catalogs, type Section } from '../lib/site';
+import Base from './Base.astro';
+
+interface Props {
+  section: Section;
+  archives: Archive[];
+  articles: Article[];
+  active?: Archive;
+}
+const { section, archives, articles, active } = Astro.props;
+const catalog = catalogs[section];
+const root = catalogPath(section);
+const title = active ? `${active.label}の${catalog.title}` : catalog.title;
+const description = active ? `統計検定1級対策の${active.label}の${catalog.title}を一覧で確認できます。` : catalog.description;
+const groups = [
+  { filter: 'topics', label: '分野' },
+  { filter: 'difficulty', label: '難易度' },
+  { filter: 'years', label: '年度' },
+] as const;
+const noindex = section === 'past-exams' && articles.length === 0;
+---
+<Base {title} {description} {noindex}>
+  <div class="page-head">
+    <div class="container">
+      <Breadcrumbs items={active ? [{ label: catalog.title, href: root }, { label: active.label }] : [{ label: catalog.title }]} />
+      <div class="catalog-title">
+        <Icon name={catalog.icon} tone={catalog.tone} />
+        <h1>{title}</h1>
+      </div>
+      <p>{description}</p>
+    </div>
+  </div>
+  <section class="container content-area" aria-labelledby="catalog-results">
+    {archives.length > 0 && (
+      <nav class="archive-filters" aria-label="記事の絞り込み">
+        <a class:list={['filter', { 'filter--active': !active }]} href={root} aria-current={!active ? 'page' : undefined}>すべて</a>
+        {groups.map(({ filter, label }) => {
+          const options = archives.filter((archive) => archive.filter === filter);
+          if (options.length === 0) return null;
+          return (
+            <div class="archive-filter-group">
+              <span class="archive-filter-label">{label}</span>
+              <ul>
+                {options.map((archive) => {
+                  const selected = active?.filter === archive.filter && active?.value === archive.value;
+                  return (
+                    <li>
+                      <a class:list={['filter', { 'filter--active': selected }]} href={archivePath(archive)} aria-current={selected ? 'page' : undefined}>
+                        {archive.label}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          );
+        })}
+      </nav>
+    )}
+    <div class="results-header">
+      <h2 id="catalog-results">{section === 'exercises' ? '問題一覧' : '記事一覧'}</h2>
+      <span>{articles.length} 件</span>
+    </div>
+    {articles.length > 0 ? <ArticleList {articles} /> : (
+      <div class="empty-state">
+        <h3>公開済みの記事はありません</h3>
+        {section === 'past-exams' && (
+          <p>出題範囲や試験形式は、<a href="https://www.toukei-kentei.jp/grade/grade1/">統計検定1級の公式ページ</a>で確認できます。</p>
+        )}
+      </div>
+    )}
+  </section>
+</Base>

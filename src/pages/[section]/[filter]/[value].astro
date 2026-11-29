@@ -1,0 +1,17 @@
+---
+import Catalog from '../../../layouts/Catalog.astro';
+import { getArchives, getPublishedArticles } from '../../../lib/articles';
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+
+export const getStaticPaths = (async () => {
+  const archives = getArchives(await getPublishedArticles());
+  return archives.map((active) => ({
+    params: { section: active.section, filter: active.filter, value: active.value },
+    props: { active, archives: archives.filter(({ section }) => section === active.section) },
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { active, archives } = Astro.props;
+---
+<Catalog section={active.section} {archives} articles={active.articles} {active} />

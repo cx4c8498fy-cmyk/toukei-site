@@ -1,0 +1,12 @@
+---
+import Catalog from '../../layouts/Catalog.astro';
+import { getArchives, getPublishedArticles } from '../../lib/articles';
+import { sections, type Section } from '../../lib/site';
+import type { GetStaticPaths } from 'astro';
+
+export const getStaticPaths = (() => sections.map((section) => ({ params: { section } }))) satisfies GetStaticPaths;
+const { section } = Astro.params as { section: Section };
+const articles = (await getPublishedArticles()).filter((entry) => entry.collection === section);
+const archives = getArchives(articles);
+---
+<Catalog {section} {archives} {articles} />

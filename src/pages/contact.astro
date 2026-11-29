@@ -1,0 +1,10 @@
+---
+import StaticPage from '../layouts/StaticPage.astro';
+import { repository } from '../lib/site';
+---
+<StaticPage title="お問い合わせ" description="教材の誤り、表示の不具合、学習サイトへのご意見の連絡先です。">
+  <h2>教材の訂正・ご意見</h2>
+  <p>GitHub Issues で受け付けています。ご報告の際は、該当ページの URL、記事内の見出しや式、気づいた点を添えてください。</p>
+  <p>投稿内容は公開されます。氏名やメールアドレスなどの個人情報を含めずにご投稿ください。</p>
+  <p><a class="button button--primary" href={`${repository}/issues/new`}>GitHub で問い合わせる</a></p>
+</StaticPage>
