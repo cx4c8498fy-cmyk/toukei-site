@@ -86,10 +86,51 @@ Cloudflare ダッシュボードの **Workers & Pages** から **Pages** を選�
 | 出力ディレクトリ | `dist` |
 | ルートディレクトリ | リポジトリのルート |
 
-Cloudflare Pages の標準ドメインを使う場合、ビルド環境の `CF_PAGES_URL` から本番オリジンを設定します。独自ドメインを使う場合は、本番 URL をビルド変数 `SITE_URL` に設定してください。canonical、OGP、`sitemap.xml`、`robots.txt` がその URL で統一されます。ローカルで確認する場合は `.env.example` を `.env` にコピーして編集できます。
+正式 URL は `https://toukei-study.com/` です。`astro.config.mjs` の `site` を共通の基準とし、canonical、OGP、サイトマップ、robots.txt、記事とパンくずリストの構造化データを同じドメインで生成します。
 
 - [Cloudflare Pages の Git 連携手順](https://developers.cloudflare.com/pages/get-started/git-integration/)
 - [Cloudflare Pages の Astro 設定](https://developers.cloudflare.com/pages/framework-guides/deploy-an-astro-site/)
+
+### 独自ドメインを有効にする
+
+1. Pages プロジェクトと同じ Cloudflare アカウントの **Domains** に `toukei-study.com` があることを確認します。未追加なら追加し、Cloudflare が指定したネームサーバーをドメイン登録先で設定します。既存の DNS レコードがある場合は切り替え前に引き継ぎます。
+2. **Workers & Pages → toukei-site → Custom domains → Set up a domain** を開き、`toukei-study.com` を入力して追加します。提示された DNS 設定を確定し、カスタムドメインのステータスが **Active** になるまで待ちます。
+3. [トップページ](https://toukei-study.com/)、[一問一答](https://toukei-study.com/quiz/)、[サイトマップ](https://toukei-study.com/sitemap.xml) が HTTPS で取得できることを確認します。
+
+[Cloudflare Pages のカスタムドメイン設定](https://developers.cloudflare.com/pages/configuration/custom-domains/)
+
+### 旧 URL から 301 で転送する
+
+新ドメインでサイトが開けることを確認したら、同じアカウントの **Bulk Redirects** で **Create Bulk Redirect List** を選び、以下の1件を手動で追加します。
+
+| 項目 | 設定 |
+| --- | --- |
+| Source URL | `toukei-site.pages.dev/` |
+| Target URL | `https://toukei-study.com/` |
+| Status | `301` |
+| Subpath matching | オン |
+| Preserve path suffix | オン |
+| Preserve query string | オン |
+| Include subdomains | オフ |
+
+**Create Bulk Redirect Rule** で作成したリストを選び、**Save and Deploy** を押します。旧 URL のページパスとクエリが転送先に引き継がれることを確認します。
+
+```sh
+curl -I 'https://toukei-site.pages.dev/quiz/distributions/?ref=migration'
+```
+
+期待する応答は `301` で、`Location` は `https://toukei-study.com/quiz/distributions/?ref=migration` です。
+
+[Cloudflare Pages の旧 URL 転送手順](https://developers.cloudflare.com/pages/how-to/redirect-to-custom-domain/) · [Bulk Redirect の設定手順](https://developers.cloudflare.com/rules/url-forwarding/bulk-redirects/create-dashboard/)
+
+### Google Search Console に登録する
+
+1. [Google Search Console](https://search.google.com/search-console/) のプロパティ選択から **プロパティを追加 → ドメイン** を選び、`toukei-study.com` を入力します。
+2. Search Console が発行した確認用 TXT の値をコピーします。Cloudflare の **toukei-study.com → DNS → Records → Add record** で、種類を **TXT**、名前を `@`、内容を発行された値にして保存します。Search Console に戻って **確認** を押し、所有権確認用の TXT は保存したままにします。
+3. 新しいプロパティの **サイトマップ** から `https://toukei-study.com/sitemap.xml` を送信し、取得結果を確認します。**URL 検査** でトップページと代表的な教材ページも確認できます。
+4. 旧 URL のプロパティも同じ Google アカウントで所有権を確認済みなら、301 が有効になってから、旧プロパティの **設定 → アドレス変更** で新ドメインを選びます。旧 URL の所有権を新たに確認する場合は、転送を有効にする前に、`https://toukei-site.pages.dev/` の URL プレフィックスプロパティを HTML ファイルなどで確認します。
+
+[ドメインの所有権確認](https://support.google.com/webmasters/answer/9008080?hl=ja) · [サイトマップの送信](https://support.google.com/webmasters/answer/7451001?hl=ja) · [アドレス変更](https://support.google.com/webmasters/answer/9370220?hl=ja)
 
 ## お問い合わせと広告設定
 

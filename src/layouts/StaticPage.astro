@@ -13,7 +13,7 @@ const { title, description, noindex, canonicalPath } = Astro.props;
 <Base {title} {description} {noindex} {canonicalPath}>
   <div class="page-head">
     <div class="container">
-      <Breadcrumbs items={[{ label: title }]} />
+      <Breadcrumbs items={[{ label: title }]} {canonicalPath} />
       <h1>{title}</h1>
       <p>{description}</p>
     </div>

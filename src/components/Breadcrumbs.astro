@@ -6,7 +6,9 @@ export interface Crumb {
 
 interface Props {
   items: Crumb[];
+  canonicalPath?: string;
 }
+const { canonicalPath = Astro.url.pathname } = Astro.props;
 const items = [{ label: 'ホーム', href: '/' }, ...Astro.props.items];
 const structuredData = {
   '@context': 'https://schema.org',
@@ -15,7 +17,7 @@ const structuredData = {
     '@type': 'ListItem',
     position: index + 1,
     name: label,
-    item: new URL(href ?? Astro.url.pathname, Astro.site).href,
+    item: new URL(href ?? canonicalPath, Astro.site).href,
   })),
 };
 ---
