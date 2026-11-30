@@ -28,6 +28,14 @@ function articleCollection<T extends z.ZodType>(section: Section, schema: T) {
 }
 
 export const collections = {
+  quiz: defineCollection({
+    loader: glob({ base: './src/content/quiz', pattern: '*.md' }),
+    schema: z.object({
+      title: z.string().min(1),
+      description: z.string().min(1),
+      order: z.number().int().positive(),
+    }),
+  }),
   theory: articleCollection('theory', base.extend({ topic: z.enum(topics) })),
   exercises: articleCollection('exercises', base.extend({ topic: z.enum(topics), level: z.enum(levels) })),
   'past-exams': articleCollection('past-exams', base.extend({

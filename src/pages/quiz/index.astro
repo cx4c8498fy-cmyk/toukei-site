@@ -1,0 +1,21 @@
+---
+import StaticPage from '../../layouts/StaticPage.astro';
+import { getQuizGroups, questionCount, quizPath } from '../../lib/quiz';
+import { catalogs } from '../../lib/site';
+
+const groups = await getQuizGroups();
+const total = groups.reduce((sum, group) => sum + questionCount(group), 0);
+---
+<StaticPage title={catalogs.quiz.title} description={catalogs.quiz.description}>
+  <h2>分野を選ぶ <span class="quiz-count">全{total}問</span></h2>
+  <ul class="quiz-groups">
+    {groups.map((group) => (
+      <li>
+        <a class="quiz-group" href={quizPath(group.id)}>
+          <span class="quiz-group-heading"><strong>{group.data.title}</strong><span class="quiz-count">{questionCount(group)}問</span></span>
+          <small>{group.data.description}</small>
+        </a>
+      </li>
+    ))}
+  </ul>
+</StaticPage>

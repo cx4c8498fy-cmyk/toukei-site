@@ -8,14 +8,22 @@ const revealLabels = {
 export function remarkReveal() {
   return (tree) => {
     visit(tree, 'containerDirective', (node) => {
-      if (!Object.hasOwn(revealLabels, node.name)) return;
+      const question = node.name === 'question';
+      if (!question && !Object.hasOwn(revealLabels, node.name)) return;
 
-      node.data = { hName: 'details', hProperties: { className: ['reveal'] } };
+      const label = question
+        ? node.children.shift()
+        : { children: [{ type: 'text', value: revealLabels[node.name] }] };
+      if (question && !label?.data?.directiveLabel) {
+        throw new Error('一問一答には :::question[問題文] の形式で問題文を指定してください。');
+      }
+
+      node.data = { hName: 'details', hProperties: { className: question ? ['reveal', 'quiz-question'] : ['reveal'] } };
       node.children = [
         {
           type: 'paragraph',
           data: { hName: 'summary' },
-          children: [{ type: 'text', value: revealLabels[node.name] }],
+          children: label.children,
         },
         {
           type: 'blockquote',

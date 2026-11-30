@@ -19,6 +19,13 @@ export const catalogs = {
     description: '統計検定1級対策の演習問題を分野別・難易度別に探せます。ヒントと詳細解答付きです。',
     summary: '分野・難易度から問題を選び、ヒントと解答で理解を確かめる。',
   },
+  quiz: {
+    title: '一問一答',
+    icon: 'pencil',
+    tone: 'sky',
+    description: '統計検定1級で使う用語・公式・導出を、一問ずつ短く復習できます。問題をタップすると答えが開きます。',
+    summary: '短い問題で、公式や考え方を思い出す。',
+  },
   'past-exams': {
     title: '過去問解説',
     icon: 'archive',
@@ -36,7 +43,7 @@ export const catalogs = {
 } as const;
 
 export type Catalog = keyof typeof catalogs;
-export const navigation: Catalog[] = [...sections, 'guide'];
+export const navigation: Catalog[] = ['theory', 'exercises', 'quiz', 'past-exams', 'guide'];
 
 export const topics = ['probability', 'estimation', 'testing', 'regression', 'multivariate', 'other'] as const;
 export const topicLabels: Record<typeof topics[number], string> = {

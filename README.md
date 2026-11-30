@@ -69,6 +69,10 @@ Markdown・MDX のどちらでも、次の形式でヒントと解答を折り�
 
 この GitHub リポジトリは公開されています。有料・未公開の原稿と添付資料は手元で管理してください。`draft: true` はサイトへの出力を止める設定です。
 
+## 一問一答を追加する
+
+`src/content/quiz/` に分野ごとの Markdown を置きます。先頭に `title`、`description`、表示順の `order` を設定します。問題は `:::question[問題文]` で始め、答えを書いた後に `:::` で閉じます。問題文と答えに LaTeX を使えます。分野一覧、件数、サイトマップはビルド時に更新されます。
+
 ## Cloudflare Pages への公開
 
 Cloudflare ダッシュボードの **Workers & Pages** から **Pages** を選択し、**Connect to Git** で [対象の GitHub リポジトリ](https://github.com/cx4c8498fy-cmyk/toukei-site) を接続します。プロジェクトを作成すると、以降は `main` への push で本番が再ビルドされます。

@@ -1,0 +1,38 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import { render } from 'astro:content';
+import 'katex/dist/katex.min.css';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Base from '../../layouts/Base.astro';
+import { getQuizGroups, questionCount, quizPath } from '../../lib/quiz';
+
+export const getStaticPaths = (async () => {
+  const groups = await getQuizGroups();
+  return groups.map((group, index) => ({
+    params: { topic: group.id },
+    props: { group, next: groups[index + 1] },
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { group, next } = Astro.props;
+if (!group.rendered) throw new Error(`一問一答を描画できませんでした: ${group.filePath}`);
+const { Content } = await render(group);
+const { title, description } = group.data;
+---
+<Base title={`${title}の一問一答`} {description}>
+  <div class="page-head">
+    <div class="container">
+      <Breadcrumbs items={[{ label: '一問一答', href: '/quiz/' }, { label: title }]} />
+      <h1>{title}の一問一答</h1>
+      <p><span class="quiz-count">全{questionCount(group)}問</span> 問題をタップすると答えが開きます。</p>
+    </div>
+  </div>
+  <div class="container content-area">
+    <article class="prose static-prose quiz-body"><Content /></article>
+    <nav class="quiz-actions" aria-label="一問一答のページ移動">
+      <a class="button button--outline" href="/quiz/">分野一覧に戻る</a>
+      {next && <a class="button button--primary" href={quizPath(next.id)}>次の分野　{next.data.title}</a>}
+    </nav>
+  </div>
+</Base>
