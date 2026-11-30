@@ -5,6 +5,7 @@ import rehypeKatex from 'rehype-katex';
 import remarkDirective from 'remark-directive';
 import remarkMath from 'remark-math';
 import { rehypeFailOnMathError, remarkReveal } from './src/lib/markdown.mjs';
+import { siteUrl } from './src/lib/site.ts';
 
 const contentPlugins = {
   remarkPlugins: [remarkMath, remarkDirective, remarkReveal],
@@ -12,7 +13,7 @@ const contentPlugins = {
 };
 
 export default defineConfig({
-  site: 'https://toukei-study.com/',
+  site: siteUrl,
   output: 'static',
   trailingSlash: 'always',
   integrations: [mdx(contentPlugins)],

@@ -1,4 +1,5 @@
 export const siteName = 'KOYO | 統計検定教材';
+export const siteUrl = 'https://toukei-study.com/';
 export const repository = 'https://github.com/cx4c8498fy-cmyk/toukei-site';
 
 export const sections = ['theory', 'exercises', 'past-exams'] as const;

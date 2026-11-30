@@ -86,7 +86,7 @@ Cloudflare ダッシュボードの **Workers & Pages** から **Pages** を選�
 | 出力ディレクトリ | `dist` |
 | ルートディレクトリ | リポジトリのルート |
 
-正式 URL は `https://toukei-study.com/` です。`astro.config.mjs` の `site` を共通の基準とし、canonical、OGP、サイトマップ、robots.txt、記事とパンくずリストの構造化データを同じドメインで生成します。
+正式 URL は `https://toukei-study.com/` です。`src/lib/site.ts` の `siteUrl` を Astro と旧 URL の転送で共有し、canonical、OGP、サイトマップ、robots.txt、記事とパンくずリストの構造化データを同じドメインで生成します。
 
 - [Cloudflare Pages の Git 連携手順](https://developers.cloudflare.com/pages/get-started/git-integration/)
 - [Cloudflare Pages の Astro 設定](https://developers.cloudflare.com/pages/framework-guides/deploy-an-astro-site/)
@@ -101,19 +101,7 @@ Cloudflare ダッシュボードの **Workers & Pages** から **Pages** を選�
 
 ### 旧 URL から 301 で転送する
 
-新ドメインでサイトが開けることを確認したら、同じアカウントの **Bulk Redirects** で **Create Bulk Redirect List** を選び、以下の1件を手動で追加します。
-
-| 項目 | 設定 |
-| --- | --- |
-| Source URL | `toukei-site.pages.dev/` |
-| Target URL | `https://toukei-study.com/` |
-| Status | `301` |
-| Subpath matching | オン |
-| Preserve path suffix | オン |
-| Preserve query string | オン |
-| Include subdomains | オフ |
-
-**Create Bulk Redirect Rule** で作成したリストを選び、**Save and Deploy** を押します。旧 URL のページパスとクエリが転送先に引き継がれることを確認します。
+`functions/_middleware.js` は Cloudflare Pages へのデプロイ時に組み込まれます。`toukei-site.pages.dev` へのアクセスを、パスとクエリを保ったまま正式 URL へ 301 転送します。正式ドメインとプレビューには通常どおりページを配信します。
 
 ```sh
 curl -I 'https://toukei-site.pages.dev/quiz/distributions/?ref=migration'
@@ -121,19 +109,21 @@ curl -I 'https://toukei-site.pages.dev/quiz/distributions/?ref=migration'
 
 期待する応答は `301` で、`Location` は `https://toukei-study.com/quiz/distributions/?ref=migration` です。
 
-[Cloudflare Pages の旧 URL 転送手順](https://developers.cloudflare.com/pages/how-to/redirect-to-custom-domain/) · [Bulk Redirect の設定手順](https://developers.cloudflare.com/rules/url-forwarding/bulk-redirects/create-dashboard/)
+このミドルウェアを通過するリクエストは Workers の使用枠に計上されます。 [Pages Functions の利用枠](https://developers.cloudflare.com/pages/functions/pricing/)
 
 ### Google Search Console に登録する
 
 1. [Google Search Console](https://search.google.com/search-console/) のプロパティ選択から **プロパティを追加 → ドメイン** を選び、`toukei-study.com` を入力します。
 2. Search Console が発行した確認用 TXT の値をコピーします。Cloudflare の **toukei-study.com → DNS → Records → Add record** で、種類を **TXT**、名前を `@`、内容を発行された値にして保存します。Search Console に戻って **確認** を押し、所有権確認用の TXT は保存したままにします。
 3. 新しいプロパティの **サイトマップ** から `https://toukei-study.com/sitemap.xml` を送信し、取得結果を確認します。**URL 検査** でトップページと代表的な教材ページも確認できます。
-4. 旧 URL のプロパティも同じ Google アカウントで所有権を確認済みなら、301 が有効になってから、旧プロパティの **設定 → アドレス変更** で新ドメインを選びます。旧 URL の所有権を新たに確認する場合は、転送を有効にする前に、`https://toukei-site.pages.dev/` の URL プレフィックスプロパティを HTML ファイルなどで確認します。
+4. 新旧両方のプロパティの所有権を同じ Google アカウントで確認済みなら、301 を確認してから、旧プロパティの **設定 → アドレス変更** で新ドメインを選びます。
 
 [ドメインの所有権確認](https://support.google.com/webmasters/answer/9008080?hl=ja) · [サイトマップの送信](https://support.google.com/webmasters/answer/7451001?hl=ja) · [アドレス変更](https://support.google.com/webmasters/answer/9370220?hl=ja)
 
-## お問い合わせと広告設定
+## お問い合わせと AdSense
 
 お問い合わせは対象リポジトリの GitHub Issues を案内しています。連絡先を変更するときは、問い合わせページとプライバシーポリシーを併せて更新してください。
 
-AdSense を導入するときは、共通レイアウトの `<head>` がサイト共通タグの設定箇所です。本文の広告枠は、記事レイアウトの本文や関連記事の後ろに配置できます。導入時にプライバシーポリシーと必要な同意管理も更新してください。
+AdSense の **サイト** に `toukei-study.com` を追加し、管理画面が発行する実際の確認情報を使って所有権を確認します。メタタグ方式は `src/layouts/Base.astro` の `<head>`、ads.txt 方式は `public/ads.txt` を使います。 [AdSense のサイト接続手順](https://support.google.com/adsense/answer/7584263?hl=ja)
+
+広告を配信する際は、内容がある教材ページを対象にし、404 や記事未掲載の一覧は配信対象から除外します。また、EEA・英国・スイス向けにパーソナライズ広告を配信する場合は、Google 認定の CMP を設定します。 [掲載先のポリシー](https://support.google.com/publisherpolicies/answer/11112688?hl=en) · [同意管理の要件](https://support.google.com/adsense/answer/13554116?hl=ja)

@@ -9,8 +9,11 @@ import { catalogPath, catalogs, navigation } from '../lib/site';
 
 const articles = await getPublishedArticles();
 const featured = articles.filter((entry) => entry.data.featured).slice(0, 3);
+const hasPastExams = articles.some((entry) => entry.collection === 'past-exams');
 const title = '統計検定1級の対策教材';
-const description = '理論解説・オリジナル問題・過去問解説を無料公開。';
+const description = hasPastExams
+  ? '理論解説・オリジナル問題・過去問解説を無料公開。'
+  : '理論解説・オリジナル問題・一問一答を無料公開。';
 const density = katex.renderToString(String.raw`f(x) = \frac{1}{\sqrt{2\pi}}\, e^{-x^2/2}`, { throwOnError: true });
 ---
 <Base {title} {description}>
@@ -52,7 +55,7 @@ const density = katex.renderToString(String.raw`f(x) = \frac{1}{\sqrt{2\pi}}\, e
               <a class="category-card" href={catalogPath(key)}>
                 <Icon name={catalog.icon} tone={catalog.tone} />
                 <h3>{catalog.title}</h3>
-                <p>{catalog.summary}</p>
+                <p>{key === 'past-exams' && !hasPastExams ? '過去問解説の公開状況と出題範囲を確認する。' : catalog.summary}</p>
               </a>
             </li>
           );
