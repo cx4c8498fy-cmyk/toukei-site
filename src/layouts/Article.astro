@@ -2,7 +2,7 @@
 import 'katex/dist/katex.min.css';
 import ArticleList from '../components/ArticleList.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import { articleMetadata, articlePath, getRelatedArticles, type Article } from '../lib/articles';
+import { articleMetadata, articlePath, getRelatedArticles, isCatalogArticle, type Article } from '../lib/articles';
 import { catalogPath, catalogs, formatDate, siteName } from '../lib/site';
 import { render } from 'astro:content';
 import Base from './Base.astro';
@@ -25,6 +25,11 @@ const toc = headings.filter(({ depth }) => depth === 2 || depth === 3);
 const { learning: primaryRelated, other: otherRelated } = getRelatedArticles(entry, articles);
 const linkedHeading = entry.collection === 'theory' ? '関連問題' : '関連理論';
 const canonicalPath = articlePath(entry);
+const exam = entry.collection === 'past-exams' ? entry.data : undefined;
+const overview = exam?.question === undefined ? undefined : articles.find((item) =>
+  item.collection === 'past-exams' && isCatalogArticle(item)
+  && item.data.year === exam.year && item.data.subject === exam.subject
+);
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -43,8 +48,9 @@ const schema = {
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />
   <div class="page-head article-head">
     <div class="container">
-      <Breadcrumbs items={[
+      <Breadcrumbs {canonicalPath} items={[
         { label: category.title, href: catalogPath(entry.collection) },
+        ...(overview && exam ? [{ label: `${exam.year}年度 ${exam.subject}`, href: articlePath(overview) }] : []),
         { label: title },
       ]} />
       <div class="article-header-meta">

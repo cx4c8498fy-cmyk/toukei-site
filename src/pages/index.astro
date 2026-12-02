@@ -4,11 +4,12 @@ import 'katex/dist/katex.min.css';
 import ArticleList from '../components/ArticleList.astro';
 import Icon from '../components/Icon.astro';
 import Base from '../layouts/Base.astro';
-import { getPublishedArticles } from '../lib/articles';
+import { getPublishedArticles, isCatalogArticle } from '../lib/articles';
 import { catalogPath, catalogs, navigation } from '../lib/site';
 
 const articles = await getPublishedArticles();
 const featured = articles.filter((entry) => entry.data.featured).slice(0, 3);
+const recent = articles.filter(isCatalogArticle).slice(0, 5);
 const hasPastExams = articles.some((entry) => entry.collection === 'past-exams');
 const title = '統計検定1級の対策教材';
 const description = hasPastExams
@@ -66,7 +67,7 @@ const density = katex.renderToString(String.raw`f(x) = \frac{1}{\sqrt{2\pi}}\, e
     <div class="home-reading">
       <section class="home-section" aria-labelledby="recent-title">
         <div class="section-heading"><h2 id="recent-title">新着記事</h2></div>
-        {articles.length > 0 ? <ArticleList articles={articles.slice(0, 5)} compact /> : <p class="muted">公開済みの記事はありません。</p>}
+        {recent.length > 0 ? <ArticleList articles={recent} compact /> : <p class="muted">公開済みの記事はありません。</p>}
       </section>
       <section class="home-section" aria-labelledby="featured-title">
         <div class="section-heading"><h2 id="featured-title">おすすめ教材</h2></div>

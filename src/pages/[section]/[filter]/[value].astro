@@ -1,17 +1,22 @@
 ---
 import Catalog from '../../../layouts/Catalog.astro';
-import { getArchives, getPublishedArticles } from '../../../lib/articles';
+import ArticleLayout from '../../../layouts/Article.astro';
+import { archiveOverview, getArchives, getPublishedArticles } from '../../../lib/articles';
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 
 export const getStaticPaths = (async () => {
-  const archives = getArchives(await getPublishedArticles());
+  const articles = await getPublishedArticles();
+  const archives = getArchives(articles);
   return archives.map((active) => ({
     params: { section: active.section, filter: active.filter, value: active.value },
-    props: { active, archives: archives.filter(({ section }) => section === active.section) },
+    props: { active, archives: archives.filter(({ section }) => section === active.section), articles },
   }));
 }) satisfies GetStaticPaths;
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
-const { active, archives } = Astro.props;
+const { active, archives, articles } = Astro.props;
+const overview = archiveOverview(active);
 ---
-<Catalog section={active.section} {archives} articles={active.articles} {active} />
+{overview
+  ? <ArticleLayout entry={overview} {articles} />
+  : <Catalog section={active.section} {archives} articles={active.articles} {active} />}

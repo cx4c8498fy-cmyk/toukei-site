@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { archivePath, articlePath, getArchives, getPublishedArticles } from '../lib/articles';
+import { archiveOverview, archivePath, articlePath, getArchives, getPublishedArticles } from '../lib/articles';
 import { getQuizGroups, quizPath } from '../lib/quiz';
 import { catalogPath, corePaths, sections } from '../lib/site';
 
@@ -13,7 +13,7 @@ export const GET: APIRoute = async ({ site }) => {
   const catalogPaths = sections
     .filter((section) => section !== 'past-exams' || articles.some((entry) => entry.collection === section))
     .map(catalogPath);
-  const archivePaths = getArchives(articles).map(archivePath);
+  const archivePaths = getArchives(articles).filter((archive) => !archiveOverview(archive)).map(archivePath);
   const entries: SitemapEntry[] = [
     ...[...corePaths, ...catalogPaths, ...archivePaths, '/quiz/', ...groups.map((group) => quizPath(group.id))].map((path) => ({ path })),
     ...articles.map((entry) => ({

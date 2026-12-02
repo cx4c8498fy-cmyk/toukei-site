@@ -27,6 +27,18 @@ export function archivePath({ section, filter, value }: Archive) {
   return `/${section}/${filter}/${value}/`;
 }
 
+export function isCatalogArticle(entry: Article) {
+  return entry.collection !== 'past-exams' || entry.data.question === undefined;
+}
+
+export function archiveOverview(archive: Archive) {
+  if (archive.filter !== 'years') return;
+  const exams = archive.articles.filter((entry) => entry.collection === 'past-exams');
+  const [overview, another] = exams.filter(isCatalogArticle);
+  if (!overview || another || exams.length < 2) return;
+  if (exams.every((entry) => entry.data.subject === overview.data.subject)) return overview;
+}
+
 export function getArchives(articles: Article[]): Archive[] {
   const archives: Archive[] = [];
 
@@ -99,7 +111,8 @@ export function articleLabel(entry: Article) {
 
 export function articleMetadata(entry: Article) {
   if (entry.collection === 'past-exams') {
-    return [`${entry.data.year}年度`, entry.data.subject, levelLabels[entry.data.level]];
+    const { year, subject, question } = entry.data;
+    return [`${year}年度`, subject, question === undefined ? levelLabels[entry.data.level] : `問${question}`];
   }
   const topic = topicLabels[entry.data.topic];
   return entry.collection === 'exercises' ? [topic, levelLabels[entry.data.level]] : [topic];

@@ -42,6 +42,7 @@ export const collections = {
     year: z.number().int().min(2011).max(9999),
     subject: z.enum(examSubjects),
     level: z.enum(levels),
+    question: z.number().int().positive().optional(),
     topic: z.enum(topics).optional(),
   })),
 };
