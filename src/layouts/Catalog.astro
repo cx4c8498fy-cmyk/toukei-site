@@ -2,7 +2,7 @@
 import ArticleList from '../components/ArticleList.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Icon from '../components/Icon.astro';
-import { archivePath, type Archive, type Article } from '../lib/articles';
+import { archiveOverview, archivePath, articlePath, type Archive, type Article } from '../lib/articles';
 import { catalogPath, catalogs, type Section } from '../lib/site';
 import Base from './Base.astro';
 
@@ -50,9 +50,11 @@ const groups = [
               <ul>
                 {options.map((archive) => {
                   const selected = active?.filter === archive.filter && active?.value === archive.value;
+                  const overview = archiveOverview(archive);
+                  const href = overview ? articlePath(overview) : archivePath(archive);
                   return (
                     <li>
-                      <a class:list={['filter', { 'filter--active': selected }]} href={archivePath(archive)} aria-current={selected ? 'page' : undefined}>
+                      <a class:list={['filter', { 'filter--active': selected }]} href={href} aria-current={selected ? 'page' : undefined}>
                         {archive.label}
                       </a>
                     </li>

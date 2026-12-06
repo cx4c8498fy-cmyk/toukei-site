@@ -8,6 +8,8 @@ export const getStaticPaths = (() => sections.map((section) => ({ params: { sect
 const { section } = Astro.params as { section: Section };
 const entries = (await getPublishedArticles()).filter((entry) => entry.collection === section);
 const archives = getArchives(entries);
-const articles = entries.filter(isCatalogArticle);
+const catalogArticles = entries.filter(isCatalogArticle);
+// Show published question pages when an annual overview has not been published yet.
+const articles = catalogArticles.length > 0 ? catalogArticles : entries;
 ---
 <Catalog {section} {archives} {articles} />
