@@ -122,8 +122,8 @@ curl -I 'https://toukei-site.pages.dev/quiz/distributions/?ref=migration'
 
 ## お問い合わせと AdSense
 
-お問い合わせは対象リポジトリの GitHub Issues を案内しています。連絡先を変更するときは、問い合わせページとプライバシーポリシーを併せて更新してください。
+お問い合わせには GitHub Issues と note のクリエイター向けお問い合わせを案内しています。連絡先を変更するときは、問い合わせページとプライバシーポリシーを併せて更新してください。
 
-AdSense の **サイト** に `toukei-study.com` を追加し、管理画面が発行する実際の確認情報を使って所有権を確認します。メタタグ方式は `src/layouts/Base.astro` の `<head>`、ads.txt 方式は `public/ads.txt` を使います。 [AdSense のサイト接続手順](https://support.google.com/adsense/answer/7584263?hl=ja)
+AdSense の **サイト** に `toukei-study.com` を追加して所有権を確認します。パブリッシャーIDを変更する場合は、`src/layouts/Base.astro` の確認用メタタグと `public/ads.txt` を併せて更新します。 [AdSense のサイト接続手順](https://support.google.com/adsense/answer/7584263?hl=ja) · [ads.txt に関するガイド](https://support.google.com/adsense/answer/12171612?hl=ja)
 
 広告を配信する際は、内容がある教材ページを対象にし、404 や記事未掲載の一覧は配信対象から除外します。また、EEA・英国・スイス向けにパーソナライズ広告を配信する場合は、Google 認定の CMP を設定します。 [掲載先のポリシー](https://support.google.com/publisherpolicies/answer/11112688?hl=en) · [同意管理の要件](https://support.google.com/adsense/answer/13554116?hl=ja)

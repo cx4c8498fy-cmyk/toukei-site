@@ -3,7 +3,7 @@ import 'katex/dist/katex.min.css';
 import ArticleList from '../components/ArticleList.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { articleMetadata, articlePath, getRelatedArticles, isCatalogArticle, type Article } from '../lib/articles';
-import { catalogPath, catalogs, formatDate, siteName } from '../lib/site';
+import { catalogPath, catalogs, formatDate, operatorName } from '../lib/site';
 import { render } from 'astro:content';
 import Base from './Base.astro';
 
@@ -41,7 +41,7 @@ const schema = {
   datePublished: publishedDate,
   dateModified: updatedDate ?? publishedDate,
   keywords: tags.length > 0 ? tags.join(', ') : undefined,
-  author: { '@type': 'Organization', name: siteName, url: new URL('/about/', Astro.site).href },
+  author: { '@type': 'Person', name: operatorName, url: new URL('/about/', Astro.site).href },
 };
 ---
 <Base {title} {description} {canonicalPath} type="article" {publishedDate} {updatedDate}>
@@ -65,6 +65,7 @@ const schema = {
         </ul>
       )}
       <div class="article-dates">
+        <span>編集 <a href="/about/">{operatorName}</a></span>
         <span>公開 <time datetime={publishedDate}>{formatDate(publishedDate)}</time></span>
         {updatedDate && <span>更新 <time datetime={updatedDate}>{formatDate(updatedDate)}</time></span>}
       </div>

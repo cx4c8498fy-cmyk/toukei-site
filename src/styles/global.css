@@ -329,6 +329,7 @@ h1, h2, h3, p, figure { margin: 0; }
   .article-body, .toc-wrap { grid-area: auto; }
   .toc-wrap { position: static; max-height: none; overflow: visible; }
   .toc { padding: 12px 15px; }
+  .prose th, .prose td { padding-inline: .4rem; overflow-wrap: anywhere; }
   .prose .katex-display { font-size: .91rem; }
   .reveal-content { padding-inline: .7rem; }
   .footer-inner { padding-block: 22px; }

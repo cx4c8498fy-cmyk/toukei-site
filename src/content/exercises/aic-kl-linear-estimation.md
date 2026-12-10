@@ -2,6 +2,7 @@
 title: "AICとKLダイバージェンスの演習｜線形回帰のモデル選択とBLUE"
 description: "統計検定1級のオリジナル演習。分散既知の線形回帰で、ラグランジュの未定乗数法によるBLUE、KLダイバージェンスとAICの比較を解説します。ヒント・詳細解答付き。"
 publishedDate: '2026-11-30'
+updatedDate: '2026-12-10'
 topic: regression
 tags: ["AIC", "KLダイバージェンス", "最良線形不偏推定量", "ラグランジュの未定乗数法", "単回帰"]
 level: advanced
@@ -72,7 +73,17 @@ $$
 
 **(4) モデル選択**
 
-$M_1$ を使うことによる残差平方和の減少は $\hat b^2S_x$ です。分散は既知で、その差を $\sigma^2$ で割った値が $-2$ 倍対数尤度の改善に当たります。$M_1$ の自由パラメータは1個多く罰則が2増えるため、
+切片の推定値は両モデルで $\bar Y$ です。$M_0$ の残差は $Y_i-\bar Y$、$M_1$ の残差は $Y_i-\bar Y-\hat b x_i$ なので、残差平方和の差は
+
+$$
+\begin{aligned}
+RSS_0-RSS_1
+&=2\hat b\sum_i x_i(Y_i-\bar Y)-\hat b^2S_x\\
+&=\hat b^2 S_x .
+\end{aligned}
+$$
+
+最後の変形では $\sum_i x_i=0$ と（1）の $\hat b S_x=\sum_i x_iY_i$ を使いました。分散は既知で、その差を $\sigma^2$ で割った値が $-2$ 倍対数尤度の減少に当たります。$M_1$ の自由パラメータは1個多く罰則が2増えるため、
 $$
 \mathrm{AIC}_1-\mathrm{AIC}_0=2-\hat b^2S_x/\sigma^2.
 $$

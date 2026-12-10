@@ -46,7 +46,7 @@ const density = katex.renderToString(String.raw`f(x) = \frac{1}{\sqrt{2\pi}}\, e
     <section class="home-section" aria-labelledby="category-title">
       <div class="section-heading">
         <h2 id="category-title">学習カテゴリ</h2>
-        <p>理論の理解から本番対策まで、学習の目的に合った教材を選べます。</p>
+        <p>理論で式の導出を追い、演習で答案を書き、年度別の過去問で問題選択と時間配分を振り返れます。</p>
       </div>
       <ul class="category-grid">
         {navigation.map((key) => {
@@ -74,7 +74,7 @@ const density = katex.renderToString(String.raw`f(x) = \frac{1}{\sqrt{2\pi}}\, e
         {featured.length > 0 && <ArticleList articles={featured} compact />}
         <a class="guide-link" href="/guide/#ロードマップ">
           <Icon name="compass" tone="sky" />
-          <span><strong>統計検定1級の学習ロードマップ</strong><small>試験形式と学習の進め方を確認する</small></span>
+          <span><strong>理論から過去問へ進む順番</strong><small>変数変換・確率化検定・AICの教材を順に読む</small></span>
         </a>
       </section>
     </div>

@@ -22,18 +22,19 @@ import StaticPage from '../layouts/StaticPage.astro';
   </section>
   <section aria-labelledby="勉強方法">
     <h2 id="勉強方法">勉強方法</h2>
-    <ul>
-      <li>公式を使うときは、独立性、定義域、正則性など、適用に必要な条件を先に書き出します。</li>
-      <li>演習では途中式と言葉を使い、どの条件や定理から結論が出るかが伝わる答案を組み立てます。</li>
-      <li>解いた後は計算、条件確認、結果の解釈のどこで詰まったかを記録し、時間を置いて解き直します。</li>
-    </ul>
+    <p>問題を解いたら、解答と結論が違った箇所より前にさかのぼり、最初に式が分かれた行を見つけます。変数変換で密度の積分が1にならなければ、先に支持域とヤコビアンを確認します。検定の検出力が合わなければ、棄却域を決めるときの帰無分布と、検出力を計算するときの対立分布を区別して書き直します。</p>
+    <p>復習では<a href="/quiz/">一問一答</a>で使う定理や条件を思い出し、元の問題に戻って途中式を再現します。答案には「どの分布の下で」「何を用いて」「どの結論を得たか」が伝わるように書きます。</p>
   </section>
   <section aria-labelledby="ロードマップ">
     <h2 id="ロードマップ">学習ロードマップ</h2>
-    <ol class="roadmap">
-      <li><strong>確率と分布の基礎を固める</strong><p>条件付き確率、期待値・分散、同時分布を整理します。<a href="/theory/">理論解説</a>では式を一行ずつ導出してみましょう。</p></li>
-      <li><strong>推測統計と選択分野を進める</strong><p>点推定、区間推定、検定を学び、応用分野で使う回帰や多変量解析へ進みます。<a href="/exercises/">オリジナル問題</a>では最初に自力で方針を立てます。</p></li>
-      <li><strong>時間を測って論述する</strong><p>本番と同じ試験時間で解く問題を選び、採点者に論旨が伝わる形で答案を書きます。<a href="/past-exams/">過去問解説</a>で解説の公開状況を確認できます。</p></li>
-    </ol>
+    <p>理論で導出を追い、続く演習ではヒントを開く前に最初の式を書きます。次の例では、同じ考え方が過去問のどこで使われるかまで確認できます。</p>
+    <ul>
+      <li><strong>変数変換</strong>　<a href="/theory/random-variable-transformation/">逆関数と値域</a> → <a href="/exercises/transformation-practice/">密度を求める演習</a> → <a href="/past-exams/2025-mathematical-statistics-q3/">相関係数の密度（2025年問3）</a></li>
+      <li><strong>検定</strong>　<a href="/theory/randomized-tests/">尤度比と境界での確率化</a> → <a href="/exercises/randomized-tests/">幾何分布での演習</a> → <a href="/past-exams/2025-mathematical-statistics-q4/">二項分布の最強力検定（2025年問4）</a></li>
+      <li><strong>モデル選択</strong>　<a href="/theory/aic-kl-linear-estimation/">AICと自由パラメータ数</a> → <a href="/exercises/aic-kl-linear-estimation/">回帰モデルを比較する演習</a> → <a href="/past-exams/2025-mathematical-statistics-q1/">区分一定の密度のAIC（2025年問1）</a></li>
+    </ul>
+    <h3>過去問を90分で解く</h3>
+    <p>たとえば、最初の5分で5問を見て、取り組む3問を選びます。その後は1問25分を目安に答案を書き、最後の10分で式の前提や符号を見直します。年度別の難易度一覧は、解き終わってから自分の選択と比べる材料にできます。</p>
+    <p><a href="/past-exams/2025-mathematical-statistics/">2025年の総評と問題選択</a>　<a href="/past-exams/2026-mathematical-statistics/">2026年の総評と問題選択</a></p>
   </section>
 </StaticPage>
