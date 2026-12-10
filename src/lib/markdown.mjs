@@ -5,6 +5,11 @@ const revealLabels = {
   solution: '詳細解答を表示',
 };
 
+const noteLabels = {
+  supplement: '補足',
+  alternative: '別解',
+};
+
 export function remarkReveal() {
   return (tree) => {
     visit(tree, 'containerDirective', (node) => {
@@ -31,6 +36,26 @@ export function remarkReveal() {
           children: node.children,
         },
       ];
+    });
+  };
+}
+
+export function remarkSolutionNotes() {
+  return (tree) => {
+    visit(tree, 'containerDirective', (node) => {
+      if (!Object.hasOwn(noteLabels, node.name)) return;
+      node.data = {
+        hName: 'aside',
+        hProperties: {
+          className: ['solution-note', `solution-note--${node.name}`],
+          ariaLabel: noteLabels[node.name],
+        },
+      };
+      node.children.unshift({
+        type: 'paragraph',
+        data: { hProperties: { className: ['solution-note-label'] } },
+        children: [{ type: 'text', value: noteLabels[node.name] }],
+      });
     });
   };
 }

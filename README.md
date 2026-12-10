@@ -37,7 +37,9 @@ npm run preview
 理論解説は「概要」「重要公式」「導出・解説」「具体例」の順に書きます。演習は問題ごとに1ファイルを作成し、「問題文」「ヒント」「詳細解答」「解法のポイント」を書きます。本文中の第2・第3レベルの見出しから目次を生成します。インライン数式は `$...$`、別行立ての数式は `$$...$$` で記述します。
 
 - [理論解説の記述例](src/content/theory/random-variable-transformation.md)
-- [MDX の `Reveal` を使った記述例](src/content/exercises/transformation-practice.mdx)
+- [演習の記述例](src/content/exercises/transformation-independence.md)
+
+問題文と解答・解説は常体で書きます。ヒントは敬体も使えます。解答は小問ごとに分け、採点に必要な根拠や途中式を示します。検算や発展事項は `:::supplement`、別の解法は `:::alternative` で囲みます。解答の中にこれらの枠を入れるときは、外側を `::::solution` と `::::` で囲みます。[補足・別解の記述例](src/content/exercises/uniform-order-statistics.md)
 
 Markdown・MDX のどちらでも、次の形式でヒントと解答を折りたためます。ブロック内に数式、表、図を記述できます。
 

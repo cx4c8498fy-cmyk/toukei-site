@@ -4,11 +4,11 @@ import mdx from '@astrojs/mdx';
 import rehypeKatex from 'rehype-katex';
 import remarkDirective from 'remark-directive';
 import remarkMath from 'remark-math';
-import { rehypeFailOnMathError, remarkReveal } from './src/lib/markdown.mjs';
+import { rehypeFailOnMathError, remarkReveal, remarkSolutionNotes } from './src/lib/markdown.mjs';
 import { siteUrl } from './src/lib/site.ts';
 
 const contentPlugins = {
-  remarkPlugins: [remarkMath, remarkDirective, remarkReveal],
+  remarkPlugins: [remarkMath, remarkDirective, remarkSolutionNotes, remarkReveal],
   rehypePlugins: [rehypeKatex, rehypeFailOnMathError],
 };
 

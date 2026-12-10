@@ -1,7 +1,8 @@
 ---
 title: "二項分布と超幾何分布の演習｜復元・非復元抽出とポアソン近似"
-description: "統計検定1級のオリジナル演習。復元抽出と非復元抽出を比べ、二項分布・超幾何分布の平均と分散、ポアソン近似の条件を整理します。ヒント・詳細解答付き。"
+description: "統計検定1級のオリジナル演習。復元抽出と非復元抽出を比べ、二項分布・超幾何分布の平均と分散、ポアソン近似の条件を整理する。ヒント・詳細解答付き。"
 publishedDate: '2026-11-30'
+updatedDate: '2026-12-11'
 topic: probability
 tags: ["二項分布", "超幾何分布", "ポアソン分布", "有限母集団修正"]
 level: standard
@@ -42,34 +43,66 @@ related:
 
 :::solution
 
-**(1) 復元抽出と (2) モーメント**
+**(1) 復元抽出での分布**
 
-$p=M/N$ とします。独立なベルヌーイ変数 $I_i$ の和が $X$ なので $X\sim\operatorname{Bin}(n,p)$ です。
-$P(X=k)=\binom nk p^k(1-p)^{n-k}$、$E(X)=np$、$\operatorname{Var}(X)=np(1-p)$ です。
+$p=M/N$ とおき、第 $i$ 回で赤を引いたことの指示変数を $I_i$ とする。$I_i$ は独立な $\operatorname{Bernoulli}(p)$ 変数であるから、
 
-**(3) ポアソン近似と (4) モーメント**
-
-近似を正確な極限として示すには、$p=p_n$ が小さくなり $np_n\to\lambda$ となる状況を考えます。固定した $k$ では $\binom nk p_n^k\to\lambda^k/k!$、$(1-p_n)^{n-k}\to e^{-\lambda}$ なので、
 $$
-P(X=k)\longrightarrow e^{-\lambda}\lambda^k/k! .
+X=\sum_{i=1}^n I_i\sim\operatorname{Bin}(n,p),\qquad
+P(X=k)=\binom nk p^k(1-p)^{n-k}.
 $$
-極限分布で確率質量に $k$ または $k(k-1)$ を掛け、添字をずらすと $E(X)=\lambda$ と $E\{X(X-1)\}=\lambda^2$ になります。よって分散も $\lambda$ です。
+
+**(2) 復元抽出での期待値・分散**
+
+$$
+E[X]=\sum_{i=1}^n E[I_i]=np,\qquad
+\operatorname{Var}(X)=\sum_{i=1}^n\operatorname{Var}(I_i)=np(1-p).
+$$
+
+**(3) ポアソン極限**
+
+$n$ が大きいことだけではポアソン極限は導けない。$p=p_n\to0$、$np_n\to\lambda$ を仮定すれば、固定した整数 $k\ge0$ に対して、
+$$
+\begin{aligned}
+\binom nk p_n^k
+ &=\frac{(np_n)^k}{k!}\prod_{j=0}^{k-1}(1-j/n)
+   \longrightarrow \frac{\lambda^k}{k!},\\
+(n-k)\log(1-p_n)&\longrightarrow -\lambda,\\
+P(X=k)&\longrightarrow e^{-\lambda}\frac{\lambda^k}{k!}.
+\end{aligned}
+$$
+
+**(4) ポアソン分布の期待値・分散**
+
+$Y\sim\operatorname{Po}(\lambda)$ とおくと、
+
+$$
+\begin{aligned}
+E[Y]&=\sum_{k=1}^{\infty}ke^{-\lambda}\frac{\lambda^k}{k!}
+ =\lambda e^{-\lambda}\sum_{j=0}^{\infty}\frac{\lambda^j}{j!}=\lambda,\\
+E[Y(Y-1)]&=\sum_{k=2}^{\infty}k(k-1)e^{-\lambda}\frac{\lambda^k}{k!}
+ =\lambda^2,\\
+\operatorname{Var}(Y)&=E[Y(Y-1)]+E[Y]-E[Y]^2=\lambda.
+\end{aligned}
+$$
 
 **(5) 非復元抽出**
 
-$P(X=k)=\binom Mk\binom{N-M}{n-k}/\binom Nn$ です。取り得る $k$ は $\max(0,n-N+M)$ から $\min(n,M)$ までです。
+$P(X=k)=\binom Mk\binom{N-M}{n-k}/\binom Nn$ である。取り得る $k$ は $\max(0,n-N+M)$ から $\min(n,M)$ までである。
 
 **(6) 非復元抽出の分散**
 
-各回の周辺確率は $p$ なので、平均は $np$ です。異なる2回について
+各回の周辺確率は $p$ なので、平均は $np$ である。異なる2回について
 $$
 E(I_iI_j)=\frac{M(M-1)}{N(N-1)},\qquad
 \operatorname{Cov}(I_i,I_j)=-\frac{p(1-p)}{N-1}.
 $$
-したがって分散は $np(1-p)-n(n-1)p(1-p)/(N-1)=np(1-p)(N-n)/(N-1)$ です。赤玉を引くと次に引ける赤玉が減るので、共分散が負になり分散が小さくなります。
+したがって分散は $np(1-p)-n(n-1)p(1-p)/(N-1)=np(1-p)(N-n)/(N-1)$ である。赤玉を引くと次に引ける赤玉が減るので、共分散が負になり分散が小さくなる。
 
 :::
 
-## 解法のポイント
+:::supplement
 
-原稿の (3) はポアソン近似を指しています。$n$ が大きいことだけでは、$p=M/N$ を固定したままポアソン極限にはなりません。
+原稿の (3) はポアソン近似を指している。$n$ が大きいことだけでは、$p=M/N$ を固定したままポアソン極限にはならない。
+
+:::

@@ -1,7 +1,8 @@
 ---
 title: "推定量の性質の演習｜正規母分散の最尤・不偏・一致・有効性"
-description: "統計検定1級のオリジナル演習。正規母分散の推定量を比べ、不偏性・一致性・有効性の違いとデルタ法による漸近分散を整理します。ヒント・詳細解答付き。"
+description: "統計検定1級のオリジナル演習。正規母分散の推定量を比べ、不偏性・一致性・有効性の違いとデルタ法による漸近分散を整理する。ヒント・詳細解答付き。"
 publishedDate: '2026-11-30'
+updatedDate: '2026-12-11'
 topic: estimation
 tags: ["最尤推定", "不偏分散", "クラメール・ラオの下限", "デルタ法"]
 level: advanced
@@ -38,39 +39,127 @@ $X_1,\dots,X_n$ を，パラメータ未知の正規分布 $N(\mu,\sigma^2)$ か
 
 ## 解答・詳細解説
 
-:::solution
+::::solution
 
 **(1) 最尤推定量**
 
-対数尤度は $-n\log(2\pi\sigma^2)/2-\sum_i(X_i-\mu)^2/(2\sigma^2)$ です。まず $\hat\mu=\bar X$ を代入し、$\sigma^2$ で微分すると最尤推定量は $\sum_i(X_i-\bar X)^2/n$ です。不偏分散の分母は $n-1$ なので一致しません。
+$v=\sigma^2$、$Q=\sum_{i=1}^n(X_i-\bar X)^2$ とおく。
 
-**(2) 不偏性と (3) 一致性**
+$$
+\begin{aligned}
+\sum_{i=1}^n(X_i-\mu)^2&=Q+n(\bar X-\mu)^2,\\
+\ell(\mu,v)&=-\frac n2\log(2\pi v)
+ -\frac{Q+n(\bar X-\mu)^2}{2v},\\
+\hat\mu&=\bar X,\qquad
+\frac{\partial}{\partial v}\ell(\bar X,v)
+=\frac{Q-nv}{2v^2}.
+\end{aligned}
+$$
 
-$(n-1)S^2/\sigma^2\sim\chi^2_{n-1}$ の平均と分散から、$E(S^2)=\sigma^2$、$\operatorname{Var}(S^2)=2\sigma^4/(n-1)$ です。したがって $S^2$ は不偏で、任意の $\varepsilon>0$ について $P(|S^2-\sigma^2|\ge\varepsilon)\le2\sigma^4/\{(n-1)\varepsilon^2\}\to0$ なので一致性もあります。
+$Q>0$ は確率1で成り立つ。導関数は $v<Q/n$ で正、$v>Q/n$ で負であるから、
+
+$$
+\widehat{\sigma^2}_{\mathrm{ML}}=\frac Qn
+=\frac{n-1}{n}S^2\ne S^2.
+$$
+
+したがって $S^2$ は最尤推定量ではない。
+
+**(2) 不偏性**
+
+$$
+V=\frac{(n-1)S^2}{\sigma^2}\sim\chi^2_{n-1},\qquad
+E[S^2]=\frac{\sigma^2}{n-1}E[V]
+=\frac{\sigma^2}{n-1}(n-1)=\sigma^2.
+$$
+
+よって $S^2$ は不偏推定量である。
+
+**(3) 一致性**
+
+（2）の $V$ について $\operatorname{Var}(V)=2(n-1)$ であるから、
+
+$$
+\begin{aligned}
+\operatorname{Var}(S^2)
+ &=\left(\frac{\sigma^2}{n-1}\right)^2 2(n-1)
+   =\frac{2\sigma^4}{n-1},\\
+P(|S^2-\sigma^2|\ge\varepsilon)
+ &\le \frac{\operatorname{Var}(S^2)}{\varepsilon^2}
+   =\frac{2\sigma^4}{(n-1)\varepsilon^2}\longrightarrow0
+   \quad(\varepsilon>0).
+\end{aligned}
+$$
+
+したがって $S^2\xrightarrow{p}\sigma^2$ である。
 
 **(4) 設問にある $|\bar X|$ を使う場合**
 
-$\bar X\sim N(0,\sigma^2/n)$ です。$Z$ を標準正規変数とすると $E(|Z|)=2\int_0^\infty z\phi(z)\,dz=\sqrt{2/\pi}$ なので、
+$Z=\sqrt n\,\bar X/\sigma\sim N(0,1)$ とおく。標準正規密度 $\phi$ について $\phi'(z)=-z\phi(z)$ であるから、
 
 $$
-E|\bar X|=\sigma\sqrt{\frac{2}{\pi n}},\qquad
-S_0^2=\frac{\pi n}{2}\bar X^2.
+\begin{aligned}
+E|\bar X|
+ &=\frac{\sigma}{\sqrt n}\,2\int_0^\infty z\phi(z)\,dz\\
+ &=\frac{2\sigma}{\sqrt n}\phi(0)
+   =\sigma\sqrt{\frac{2}{\pi n}}.
+\end{aligned}
 $$
 
-期待値の式に観測した $|\bar X|$ を代入し、$\sigma^2$ について解いています。
+モーメント方程式 $|\bar X|=\sigma\sqrt{2/(\pi n)}$ を二乗すると、$S_0^2=(\pi n/2)\bar X^2$ を得る。
 
-**(5) 有効性と (6) 漸近相対効率**
+**(5) 有効性**
 
-$n\bar X^2/\sigma^2\sim\chi^2_1$ より $E(S_0^2)=\pi\sigma^2/2$ で、$S_0^2$ は不偏ではありません。$S^2$ の分散 $2\sigma^4/(n-1)$ は、平均既知のときのクラメール・ラオの下限 $2\sigma^4/n$ より大きいので、こちらも下限を達成しません。
+$S_0^2=(\pi\sigma^2/2)Z^2$、$Z^2\sim\chi^2_1$ より、
 
-$S_0^2$ の分布は $n$ によらず、分散は $\pi^2\sigma^4/2$ です。$S_0^2$ は一致しないので、通常の一致推定量同士の漸近相対効率は定義できません。分散比 $\operatorname{Var}(S^2)/\operatorname{Var}(S_0^2)$ の極限だけを取ると $0$ です。
+$$
+E[S_0^2]=\frac{\pi\sigma^2}{2}E[Z^2]
+ =\frac{\pi\sigma^2}{2}\ne\sigma^2.
+$$
 
-**原稿の解説にある $\overline{|X|}$ を使う場合**
+よって $S_0^2$ は不偏でない。$\mu=0$ を既知としたときの $v=\sigma^2$ の情報量と、$S^2$ の分散を比較する。
 
-$A_n=n^{-1}\sum_i|X_i|$ とおくと、$E(A_n)=\sigma\sqrt{2/\pi}$、$\operatorname{Var}(A_n)=\sigma^2(1-2/\pi)/n$ です。このとき推定量は $g(A_n)=\pi A_n^2/2$ となり、$E\{g(A_n)\}=\sigma^2+\sigma^2(\pi/2-1)/n$ です。$g'(a)=\pi a$ を用いたデルタ法から、$\sqrt n\{g(A_n)-\sigma^2\}$ の漸近分散は $2(\pi-2)\sigma^4$ です。$S^2$ の対応する漸近分散は $2\sigma^4$ なので、原稿で計算した効率 $1/(\pi-2)\approx0.876$ が得られます。
+$$
+\begin{aligned}
+I_n(v)
+ &=\operatorname{Var}\!\left(-\frac n{2v}+\frac{\sum_iX_i^2}{2v^2}\right)
+   =\frac{2nv^2}{4v^4}=\frac n{2v^2},\\
+\operatorname{Var}(S^2)&=\frac{2v^2}{n-1}>\frac{2v^2}{n}=\frac1{I_n(v)}.
+\end{aligned}
+$$
+
+したがって、いずれも有効推定量ではない。
+
+**(6) 漸近相対効率**
+
+$$
+S_0^2\sim\frac{\pi\sigma^2}{2}\chi^2_1,\qquad
+\operatorname{Var}(S_0^2)
+=\left(\frac{\pi\sigma^2}{2}\right)^2\!2=\frac{\pi^2\sigma^4}{2}.
+$$
+
+分布は $n$ によらず非退化なので、$S_0^2$ は一致推定量でない。通常の一致推定量同士の漸近相対効率は定義できない。
+
+:::supplement
+
+分散の比だけを取れば、
+$\operatorname{Var}(S^2)/\operatorname{Var}(S_0^2)=4/\{\pi^2(n-1)\}\to0$ である。
+
+原稿の解説で用いられた $A_n=n^{-1}\sum_i|X_i|$ は、設問の $|\bar X|$ と異なる統計量である。$a=E[A_n]=\sigma\sqrt{2/\pi}$、$g(u)=\pi u^2/2$ とおくと、
+
+$$
+\begin{aligned}
+\operatorname{Var}(A_n)&=\frac{\sigma^2(1-2/\pi)}n,\\
+E[g(A_n)]&=\frac{\pi}{2}\{\operatorname{Var}(A_n)+a^2\}
+ =\sigma^2+\frac{\sigma^2(\pi/2-1)}n,\\
+\sqrt n\{g(A_n)-\sigma^2\}
+ &\xrightarrow{d}N(0,\,[g'(a)]^2\sigma^2(1-2/\pi))\\
+ &=N(0,\,2(\pi-2)\sigma^4).
+\end{aligned}
+$$
+
+この場合の $S^2$ に対する漸近相対効率は $2\sigma^4/\{2(\pi-2)\sigma^4\}=1/(\pi-2)\approx0.876$ である。
 
 :::
 
-## 解法のポイント
-
-原稿では問題文の $|\bar X|$ と解説の $\overline{|X|}$ が異なるため、両方の計算を示しました。デルタ法を適用する前に、どの統計量が定数に収束するかを確認します。
+::::
