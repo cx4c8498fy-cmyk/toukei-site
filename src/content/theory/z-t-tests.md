@@ -2,7 +2,7 @@
 title: "Z検定とt検定｜独立2標本・対応のある標本とt分布の導出"
 description: "統計検定1級対策。母分散の既知・未知と標本の対応を見分け、2つの平均の検定や t 分布の確率密度を導く。"
 publishedDate: '2026-11-30'
-updatedDate: '2026-12-11'
+updatedDate: '2026-12-12'
 topic: testing
 tags: ["Z検定", "t検定", "プール分散", "対応のある標本", "カイ二乗分布"]
 ---
@@ -15,7 +15,37 @@ tags: ["Z検定", "t検定", "プール分散", "対応のある標本", "カイ
 
 ## $t$ 分布が現れる理由
 
-独立な $Z\sim N(0,1)$ と $W\sim\chi^2_\nu$ から $T=Z/\sqrt{W/\nu}$ を作ると $t_\nu$ に従う。正規標本では、平均差から作った $Z$ と、残差平方和から作った $W$ が独立になるので、この表現を使える。
+$t$ 分布は、正規分布に従う平均差を、データから推定した標準誤差で割ったときに現れる分布である。独立な $Z\sim N(0,1)$ と $W\sim\chi^2_\nu$ から $T=Z/\sqrt{W/\nu}$ を作ると $t_\nu$ に従う。正規標本では、平均差から作った $Z$ と、残差平方和から作った $W$ が独立になるので、この表現を使える。
+
+### 密度の導出
+
+$(Z,W)=(t\sqrt{w/\nu},w)$ のヤコビアンの絶対値は $\sqrt{w/\nu}$ である。標準正規密度と自由度 $\nu$ のカイ二乗密度の積に掛け、$w>0$ について積分すると、
+
+$$
+\begin{aligned}
+f_T(t)
+&=\frac{1}{\sqrt{2\pi\nu}\,2^{\nu/2}\Gamma(\nu/2)}
+  \int_0^\infty w^{(\nu+1)/2-1}
+    e^{-(1+t^2/\nu)w/2}\,dw\\
+&=\frac{\Gamma((\nu+1)/2)}{\sqrt{\nu\pi}\,\Gamma(\nu/2)}
+  \left(1+\frac{t^2}{\nu}\right)^{-(\nu+1)/2}.
+\end{aligned}
+$$
+
+最後の等号では、$u=(1+t^2/\nu)w/2$ と置換した。自由度1の場合は $1/\{\pi(1+t^2)\}$ となり、[標準コーシー分布](/theory/transformation-independence/)に一致する。
+
+<figure>
+  <img src="/images/normal-t-shapes.png" alt="標準正規分布と自由度1・5のt分布を比較した密度。すべて0を中心に対称で、自由度1は中心の山が低く裾が厚い。自由度5は標準正規分布に近い。" width="900" height="500" loading="lazy" />
+  <figcaption>自由度が小さいと分母の推定値が大きく変動し、標準正規分布に比べて裾が厚くなる。</figcaption>
+</figure>
+
+平均は $\nu>1$ のとき対称性により $0$ である。$\nu>2$ では、ガンマ積分から $E[1/W]=1/(\nu-2)$ が得られるので、独立性より
+
+$$
+\operatorname{Var}(T)=E[Z^2]E[\nu/W]=\frac{\nu}{\nu-2}.
+$$
+
+自由度を大きくすると $E[W/\nu]=1$、$\operatorname{Var}(W/\nu)=2/\nu$ により $W/\nu$ は $1$ に確率収束する。従って $T=Z/\sqrt{W/\nu}$ の分布は標準正規分布に近づく。 [NIST の t 分布の公式と図](https://www.itl.nist.gov/div898/handbook/eda/section3/eda3664.htm)
 
 ## 対応のある例では、まず差の4個を取り出す
 
