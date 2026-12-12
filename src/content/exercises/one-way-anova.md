@@ -93,4 +93,4 @@ $F$ 値が有意ならまず全体として群間差があることが分かる�
 
 :::
 
-出典：[一元配置分散分析の元記事（note）](https://note.com/world_statistics/n/na9d69fd5aaea)
+出典：[一元配置分散分析（note）](https://note.com/world_statistics/n/na9d69fd5aaea)

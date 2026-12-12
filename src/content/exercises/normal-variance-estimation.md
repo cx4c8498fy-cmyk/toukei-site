@@ -145,7 +145,7 @@ $$
 分散の比だけを取れば、
 $\operatorname{Var}(S^2)/\operatorname{Var}(S_0^2)=4/\{\pi^2(n-1)\}\to0$ である。
 
-原稿の解説で用いられた $A_n=n^{-1}\sum_i|X_i|$ は、設問の $|\bar X|$ と異なる統計量である。$a=E[A_n]=\sigma\sqrt{2/\pi}$、$g(u)=\pi u^2/2$ とおくと、
+設問の $|\bar X|$ は、標本平均を取ったあとで絶対値を取る。ここでは、各観測値の絶対値を取ってから平均する $A_n=n^{-1}\sum_i|X_i|$ を考える。$a=E[A_n]=\sigma\sqrt{2/\pi}$、$g(u)=\pi u^2/2$ とおくと、
 
 $$
 \begin{aligned}

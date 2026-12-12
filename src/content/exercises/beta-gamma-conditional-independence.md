@@ -124,4 +124,4 @@ $$
 
 :::
 
-出典：[ベータ分布と独立性の元記事（note）](https://note.com/world_statistics/n/n9bf101fefcc7)
+出典：[ベータ分布と独立性（note）](https://note.com/world_statistics/n/n9bf101fefcc7)

@@ -2,7 +2,7 @@
 title: "因子分析の演習｜因子負荷量・共通性・直交回転と斜交回転"
 description: "統計検定1級のオリジナル演習。相関行列を因子モデルで表し、因子数、回転後の負荷量、共通性と因子間相関の計算を整理する。ヒント・詳細解答付き。"
 publishedDate: '2026-11-30'
-updatedDate: '2026-12-11'
+updatedDate: '2026-12-12'
 topic: multivariate
 tags: ["因子分析", "共通性", "因子負荷量", "バリマックス回転", "プロマックス回転"]
 level: advanced
@@ -83,7 +83,28 @@ X の相関行列 R の固有値は表１のようになった。
 
 **(1) 因子数**
 
-相関行列の固有値のうち $1$ を超えるものは $2.362,1.194$ である。固有値基準での因子数は $\#\{j:\lambda_j>1\}=2$ である。
+相関行列の固有値を大きい順に並べると、
+
+$$
+2.362>1.194>1>0.625>0.514>0.304
+$$
+
+である。固有値が $1$ を超えるものは $2.362$ と $1.194$ の2個なので、固有値基準では **2因子** を採用する。
+
+:::alternative
+
+**スクリープロットで因子数を決める。**
+
+横軸に固有値の順位、縦軸に表1の固有値を取り、点を大きい順に結ぶ。
+
+<figure>
+  <img src="/images/factor-analysis-scree-plot.png" alt="第1位から第5位の固有値は順に2.362、1.194、0.625、0.514、0.304。第3位付近で線の下がり方が緩やかになる。" width="900" height="500" loading="lazy" />
+  <figcaption>表1の固有値のスクリープロット。破線は、下がり方が緩やかになり始める第3位を示す。</figcaption>
+</figure>
+
+第2固有値から第3固有値への下がり幅は $1.194-0.625=0.569$ である。第3固有値以降の下がり幅は $0.111$ と $0.210$ で、傾きが緩やかになる。そこで第3位付近を折れ曲がりと読み、その手前の第1・第2固有値に対応する **2因子** を採用する。 [参考：スクリープロット（R・EFAtools）](https://search.r-project.org/CRAN/refmans/EFAtools/help/SCREE.html)
+
+:::
 
 :::supplement
 
@@ -93,49 +114,147 @@ X の相関行列 R の固有値は表１のようになった。
 
 **(2) モデル式**
 
-$\operatorname{Cov}(F)=I$、$\operatorname{Cov}(F,U)=0$、独自因子同士が無相関で $\operatorname{Cov}(U)=D$ とする。$X$ は標準化されているので、
+共通因子を $F$、独自因子を $U$ とし、因子分析モデルを
+
+$$
+X=\Lambda F+U \qquad\text{①}
+$$
+
+とおく。
+
+- **仮定A**　$X$ は標準化データであり、各科目の平均は $0$、分散は $1$ である。分散を調整した得点は中心化しても相関行列が変わらないため、以下では中心化したものを $X$ とする。
+- **仮定B**　$E[F]=0$、$\operatorname{Cov}(F)=I$ である。
+- **仮定C**　独自因子同士は無相関であり、$\operatorname{Cov}(U)=D$ は対角行列である。
+- **仮定D**　共通因子と独自因子は無相関であり、$\operatorname{Cov}(F,U)=0$ である。
+
+①と仮定A・Bから $E[U]=E[X]-\Lambda E[F]=0$ である。したがって仮定B・C・Dより、
 
 $$
 \begin{aligned}
-R&=\operatorname{Cov}(X)=\operatorname{Cov}(\Lambda F+U)\\
- &=\Lambda\operatorname{Cov}(F)\Lambda^\top
-   +\Lambda\operatorname{Cov}(F,U)+\operatorname{Cov}(U,F)\Lambda^\top
-   +\operatorname{Cov}(U)\\
- &=\Lambda\Lambda^\top+D.
+E[FF^\top]&=\operatorname{Cov}(F)=I,\\
+E[UU^\top]&=\operatorname{Cov}(U)=D,\\
+E[FU^\top]&=\operatorname{Cov}(F,U)=0,\qquad E[UF^\top]=0.
+\end{aligned}
+$$
+
+仮定Aから $R=\operatorname{Cov}(X)=E[XX^\top]$ である。①を代入し、期待値を展開すると、
+
+$$
+\begin{aligned}
+R&=E[XX^\top] &&(\text{仮定A})\\
+&=E[(\Lambda F+U)(\Lambda F+U)^\top] &&(\text{①})\\
+&=\Lambda E[FF^\top]\Lambda^\top+\Lambda E[FU^\top]\\
+&\quad{}+E[UF^\top]\Lambda^\top+E[UU^\top]\\
+&=\Lambda I\Lambda^\top+D &&(\text{仮定B・C・D})\\
+&=\Lambda\Lambda^\top+D.
 \end{aligned}
 $$
 
 **(3) 回転の分類**
 
-バリマックスは直交回転、プロマックスは斜交回転である。直交では因子間相関を $0$ に保ち、斜交では因子間相関を許す。
-
-**(4) 空欄 A〜L**
-
-| 空欄 | 値 | 計算 |
-| --- | ---: | --- |
-| A | 0.24 | $0.70(0.10)+0.20(0.85)$ |
-| B | 0.41 | $0.70(0.50)+0.20(0.30)$ |
-| C | 0.35 | $(0.70-0.20)/\sqrt2$ |
-| D | 0.64 | $(0.70+0.20)/\sqrt2$ |
-| E | 0.53 | $0.70^2+0.20^2$ |
-| F | 0.53 | 回転で共通性は変わらない |
-| G | 0.47 | $1-0.53$ |
-| H | −0.37 | 下式の $r$ |
-| I | 0.35 | 直交モデルでの因子1との相関 |
-| J | 0.64 | 直交モデルでの因子2との相関 |
-| K | 約0.06 | $0.35+0.78r$ |
-| L | 0.65 | $0.35r+0.78$ |
-
-C、D は原稿の行列に合わせ、負荷量ベクトル $(0.70,0.20)^\top$ に反時計回り45度の回転行列を掛けている。H は斜交回転で因子間相関を $r$ とおき、共通性
-$$
-0.53=0.35^2+0.78^2+2(0.35)(0.78)r
-$$
-を解くと、$r=(0.53-0.35^2-0.78^2)/(2\cdot0.35\cdot0.78)\simeq-0.37$ である。K、L は $(0.35,0.78)\begin{pmatrix}1&r\\r&1\end{pmatrix}$ の成分である。
-
-::::
+バリマックス回転は **直交回転**、プロマックス回転は **斜交回転** である。
 
 :::supplement
 
-直交・斜交のどちらでも再現する相関行列を保つ。斜交の共通性や因子との相関を計算するときは $\Phi$ を省略しない。
+因子分析で回転を行うのは、どの変数がどの因子と強く関係するかを読み取りやすくするためである。直交回転では因子軸同士の直交を保ち、斜交回転では因子間の相関を許す。
+
+バリマックス回転は、因子軸を直交させたまま、各因子の負荷量の大きさに強弱がつくように回転する。回転後も因子間の相関は $0$ なので、直交回転に分類される。
+
+プロマックス回転は、まずバリマックスなどの直交回転を行う。次いで、大きい負荷量と小さい負荷量の差を強調した形を目標に、因子軸が直交するという制約を外して回転する。回転後は因子間の相関を許すため、斜交回転に分類される。 [参考：プロマックス回転の手順（R・lavaan）](https://search.r-project.org/CRAN/refmans/lavaan/html/efa.html)
 
 :::
+
+**(4) 空欄 A〜L**
+
+**A・B　科目間の相関**
+
+$D$ は対角行列なので、$R=\Lambda\Lambda^\top+D$ の非対角成分は $\Lambda\Lambda^\top$ の成分である。表2から、
+
+$$
+\begin{aligned}
+\text{A}&=(\Lambda\Lambda^\top)_{12}
+=0.70\times0.10+0.20\times0.85=0.24,\\
+\text{B}&=(\Lambda\Lambda^\top)_{13}
+=0.70\times0.50+0.20\times0.30=0.41.
+\end{aligned}
+$$
+
+**C・D　直交回転後の負荷量**
+
+国語の負荷量を列ベクトルに並べ、そのベクトルに反時計回り45度の回転行列を左から掛ける。
+
+$$
+\begin{aligned}
+\begin{pmatrix}
+\frac{\sqrt{2}}{2}&-\frac{\sqrt{2}}{2}\\[2pt]
+\frac{\sqrt{2}}{2}&\frac{\sqrt{2}}{2}
+\end{pmatrix}
+\begin{pmatrix}0.70\\0.20\end{pmatrix}
+&=\frac{1}{\sqrt2}\begin{pmatrix}0.70-0.20\\0.70+0.20\end{pmatrix}\\
+&\simeq\begin{pmatrix}0.35\\0.64\end{pmatrix}.
+\end{aligned}
+$$
+
+よって $\text{C}=0.35$、$\text{D}=0.64$ である。
+
+**E・F・G　共通性と独自分散**
+
+直交モデルでは共通性は負荷量の二乗和である。
+
+$$
+\text{E}\simeq 0.35^2+0.64^2=0.5321\simeq0.53.
+$$
+
+同じ因子モデルの直交回転と斜交回転では共通性が等しいため、$\text{F}=0.53$ である。国語の得点の分散は $1$ であり、共通性と独自分散の和に等しい。よって、
+
+$$
+\text{G}=1-0.53=0.47.
+$$
+
+**H　斜交回転後の因子間相関**
+
+因子間相関を $r$ とし、因子相関行列を $\Phi=\begin{pmatrix}1&r\\r&1\end{pmatrix}$ とおく。表3の国語の行を用いると、共通性から
+
+$$
+\begin{aligned}
+0.53&=0.35^2+0.78^2+2\times0.35\times0.78\,r,\\
+r&=\frac{0.53-0.35^2-0.78^2}{2\times0.35\times0.78}
+\simeq-0.37.
+\end{aligned}
+$$
+
+よって $\text{H}\simeq-0.37$ である。
+
+**I・J　直交回転後の得点と因子の相関**
+
+$X$ と $F$ の各成分は分散 $1$ なので、相関は共分散に等しい。直交モデルでは、
+
+$$
+\begin{aligned}
+\operatorname{Cov}(X,F)
+&=\operatorname{Cov}(\Lambda F+U,F)\\
+&=\Lambda\operatorname{Cov}(F)+\operatorname{Cov}(U,F)\\
+&=\Lambda I+0=\Lambda.
+\end{aligned}
+$$
+
+よって、直交回転後の国語の負荷量から $\text{I}=0.35$、$\text{J}=0.64$ である。
+
+**K・L　斜交回転後の得点と因子の相関**
+
+斜交モデルでは $\operatorname{Cov}(F)=\Phi$ なので、$\operatorname{Cov}(X,F)=\Lambda\Phi$ である。表3の国語の行に $\Phi$ を掛けると $(0.35+0.78r,\ 0.35r+0.78)$ となる。$\text{H}$ の $r\simeq-0.37$ を代入すると、
+
+$$
+\begin{aligned}
+\text{K}&\simeq0.35+0.78(-0.37)=0.0614\simeq0.06,\\
+\text{L}&\simeq0.35(-0.37)+0.78=0.6505\simeq0.65.
+\end{aligned}
+$$
+
+:::supplement
+
+表3の値で科目間の相関を検算すると、Hの $r\simeq-0.37$ を使った国語と数学の相関は $(0.35,0.78)\Phi(-0.53,0.46)^\top\simeq0.27$ となり、Aの値は $0.24$ である。H・K・Lの計算には、設問の指定に沿って国語の共通性から求めた $r$ を用いた。
+
+:::
+
+::::

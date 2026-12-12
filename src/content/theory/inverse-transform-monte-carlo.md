@@ -42,4 +42,4 @@ $$
 
 である。分散は $g$ の選び方に依存する。2つの方法を比較するときは、丸める前の分散を使って必要な標本数を決める。
 
-出典：[逆関数法・モンテカルロ法の元記事（note）](https://note.com/world_statistics/n/n1dd668249e96)
+出典：[逆関数法・モンテカルロ法（note）](https://note.com/world_statistics/n/n1dd668249e96)

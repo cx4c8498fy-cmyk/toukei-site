@@ -50,4 +50,4 @@ $$
 
 $Y=y>0$ の下では、$X$ の分布は変わらず、$U=yX$ となる。一方、$V=y-U$ なので、$\operatorname{Cov}(U,V\mid Y=y)=-\operatorname{Var}(U\mid Y=y)<0$ である。もともとの $U,V$ の独立性と、和を固定したときの条件付き独立性は区別する。
 
-出典：[ベータ分布と独立性の元記事（note）](https://note.com/world_statistics/n/n9bf101fefcc7)
+出典：[ベータ分布と独立性（note）](https://note.com/world_statistics/n/n9bf101fefcc7)
