@@ -252,5 +252,3 @@ $$
 :::
 
 ::::
-
-出典：[逆関数法・モンテカルロ法（note）](https://note.com/world_statistics/n/n1dd668249e96)
