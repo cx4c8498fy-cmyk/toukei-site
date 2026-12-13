@@ -2,7 +2,7 @@
 title: "統計検定1級 2026年 統計数理 問2の解説｜重回帰で説明変数を省いたときの推定と予測"
 description: "単回帰の傾きのバイアス、重回帰との平均二乗誤差の比較、予測バイアスが0になる条件を解説する。"
 publishedDate: '2026-12-02'
-updatedDate: '2026-12-11'
+updatedDate: '2026-12-14'
 year: 2026
 subject: 統計数理
 question: 2
@@ -13,7 +13,7 @@ related:
   - { section: theory, id: multiple-linear-regression }
 ---
 
-> 問題文は公式の問題冊子、または[統計検定の2026年実施試験ページ](https://www.toukei-kentei.jp/info/past/pbt2026)の「問題」欄を参照。公式の略解は同じページの「正解（略解）」欄にある。
+> 問題文は公式の問題冊子を参照。公式の略解は、[統計検定の2026年実施試験ページ](https://www.toukei-kentei.jp/info/past/pbt2026)の「正解（略解）」欄から「統計数理」を選ぶと確認できる。
 
 ## （1）第2変数の効果がない場合の傾きの期待値
 

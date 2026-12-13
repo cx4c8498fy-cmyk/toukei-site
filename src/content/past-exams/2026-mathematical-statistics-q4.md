@@ -2,7 +2,7 @@
 title: "統計検定1級 2026年 統計数理 問4の解説｜幾何分布の十分統計量とベイズ予測"
 description: "ベータ共役事前分布を使った更新、事後期待値、ベータ関数を使う事後予測を小問ごとに解説する。"
 publishedDate: '2026-12-02'
-updatedDate: '2026-12-11'
+updatedDate: '2026-12-14'
 year: 2026
 subject: 統計数理
 question: 4
@@ -14,7 +14,7 @@ related:
   - { section: theory, id: beta-gamma-independence }
 ---
 
-> 問題文は公式の問題冊子、または[統計検定の2026年実施試験ページ](https://www.toukei-kentei.jp/info/past/pbt2026)の「問題」欄を参照。公式の略解は同じページの「正解（略解）」欄にある。
+> 問題文は公式の問題冊子を参照。公式の略解は、[統計検定の2026年実施試験ページ](https://www.toukei-kentei.jp/info/past/pbt2026)の「正解（略解）」欄から「統計数理」を選ぶと確認できる。
 
 ## （1）幾何分布の十分統計量
 

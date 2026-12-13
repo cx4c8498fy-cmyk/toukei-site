@@ -2,7 +2,7 @@
 title: "統計検定1級 2026年 統計数理の総評｜難易度・問題選択・過去問解説"
 description: "2026年の統計検定1級「統計数理」を総評。全5問の難易度と選択の考え方を整理し、各大問の独自解答に案内する。"
 publishedDate: '2026-12-02'
-updatedDate: '2026-12-11'
+updatedDate: '2026-12-14'
 year: 2026
 subject: 統計数理
 level: advanced
@@ -11,7 +11,7 @@ related:
   - { section: past-exams, id: 2025-mathematical-statistics }
 ---
 
-> 問題文は公式の問題冊子、または[統計検定の2026年実施試験ページ](https://www.toukei-kentei.jp/info/past/pbt2026)の「問題」欄を参照。公式の略解は同じページの「正解（略解）」欄にある。
+> 問題文は公式の問題冊子を参照。公式の略解は、[統計検定の2026年実施試験ページ](https://www.toukei-kentei.jp/info/past/pbt2026)の「正解（略解）」欄から「統計数理」を選ぶと確認できる。
 
 ## 試験の総評
 

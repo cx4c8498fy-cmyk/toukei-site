@@ -2,7 +2,7 @@
 title: "統計検定1級 2026年 統計数理 問5の解説｜多変量正規分布のKL情報量と共分散行列の推定"
 description: "二次形式の期待値とKL情報量をトレースで表し、非負性と共分散行列の最尤推定量を導く。"
 publishedDate: '2026-12-02'
-updatedDate: '2026-12-11'
+updatedDate: '2026-12-14'
 year: 2026
 subject: 統計数理
 question: 5
@@ -14,7 +14,7 @@ related:
   - { section: theory, id: bivariate-normal-conditional }
 ---
 
-> 問題文は公式の問題冊子、または[統計検定の2026年実施試験ページ](https://www.toukei-kentei.jp/info/past/pbt2026)の「問題」欄を参照。公式の略解は同じページの「正解（略解）」欄にある。
+> 問題文は公式の問題冊子を参照。公式の略解は、[統計検定の2026年実施試験ページ](https://www.toukei-kentei.jp/info/past/pbt2026)の「正解（略解）」欄から「統計数理」を選ぶと確認できる。
 
 ## （1）二次形式の期待値をトレースで表す
 
