@@ -4,38 +4,113 @@ description: 十分統計量、不偏分散、フィッシャー情報量、ク�
 order: 4
 ---
 
-:::question[フィッシャー・ネイマンの分解定理とは？]
+:::question[フィッシャー・ネイマンの分解定理を述べよ]
 
-同時密度または確率質量関数が $f_\theta(x)=g_\theta(T(x))h(x)$ と分解でき、$h$ が $\theta$ に依存しなければ、$T(X)$ は $\theta$ の十分統計量である。通常の支配測度を持つモデルでは逆も成り立つ。
+共通の支配測度を持つモデルでは、$T(X)$ が $\theta$ の十分統計量となるための必要十分条件は、同時密度または確率質量関数が次の形に分解できることである。
 
-:::
+$$
+f_\theta(x)=g_\theta(T(x))\,h(x).
+$$
 
-:::question[不偏分散の分母が $n-1$ になる理由は？]
-
-$\sum_i(X_i-\bar X)^2=\sum_i(X_i-\mu)^2-n(\bar X-\mu)^2$ である。独立同分布なら右辺の期待値は $n\sigma^2-\sigma^2=(n-1)\sigma^2$ なので、$n-1$ で割る。
-
-:::
-
-:::question[不偏分散の一致性はどう示す？]
-
-有限の二次モーメントがある独立同分布標本では、$S^2=\frac{n}{n-1}(\overline{X^2}-\bar X^2)$ と書ける。大数の法則により $\overline{X^2}\to E(X^2)$、$\bar X\to E(X)$ なので、$S^2$ は $\sigma^2$ に確率収束する。
+$h$ は $\theta$ に依存しない。
 
 :::
 
-:::question[フィッシャー情報量とは？]
+:::question[不偏分散の分母が $n-1$ になる理由を示せ]
 
-スコア $U_\theta=\partial\log f_\theta(X)/\partial\theta$ に対し、$I(\theta)=E_\theta(U_\theta^2)$ である。正則条件のもとでスコアの平均は $0$ で、$I(\theta)=-E_\theta(\partial^2\log f_\theta(X)/\partial\theta^2)$ も成り立つ。
+平均 $\mu$、分散 $\sigma^2$ の独立同分布標本について、平方和を分解する。
+
+$$
+\begin{aligned}
+\sum_i(X_i-\bar X)^2
+ &=\sum_i(X_i-\mu)^2\\
+ &\quad-n(\bar X-\mu)^2.
+\end{aligned}
+$$
+
+両辺の期待値をとると、
+
+$$
+\begin{aligned}
+E\!\left[\sum_i(X_i-\bar X)^2\right]
+ &=n\sigma^2-n\frac{\sigma^2}{n}\\
+ &=(n-1)\sigma^2.
+\end{aligned}
+$$
+
+よって平方和を $n-1$ で割ると、期待値は $\sigma^2$ になる。
 
 :::
 
-:::question[クラメール・ラオの下限は何を表す？]
+:::question[不偏分散が一致推定量であることを示せ]
 
-正則条件下で、$\theta$ の不偏推定量の分散は $1/I_n(\theta)$ 以上である。$I_n$ は標本全体の情報量で、独立同分布なら1観測あたりの情報量の $n$ 倍である。
+独立同分布標本の二次モーメントが有限なら、大数の法則より、
+
+$$
+\begin{aligned}
+\overline{X^2}&\xrightarrow{p} E(X^2),\\
+\bar X&\xrightarrow{p}E(X).
+\end{aligned}
+$$
+
+したがって、
+
+$$
+\begin{aligned}
+S^2
+ &=\frac{n}{n-1}\left(\overline{X^2}-\bar X^2\right)\\
+ &\xrightarrow{p} E(X^2)-\{E(X)\}^2=\sigma^2.
+\end{aligned}
+$$
 
 :::
 
-:::question[1変数のデルタ法では、変換後の漸近分散をどう求める？]
+:::question[フィッシャー情報量の定義と、正則条件のもとでの別表現を述べよ]
 
-$\sqrt n(T_n-\theta)\Rightarrow N(0,v)$ で $g$ が $\theta$ で微分可能なら、一次近似より $\sqrt n\{g(T_n)-g(\theta)\}\Rightarrow N(0,g'(\theta)^2v)$ である。$g'(\theta)=0$ では一次の極限が退化する。
+フィッシャー情報量はスコア $U_\theta$ の二乗の期待値である。
+
+$$
+\begin{aligned}
+U_\theta&=\frac{\partial}{\partial\theta}\log f_\theta(X),\\
+I(\theta)&=E_\theta(U_\theta^2).
+\end{aligned}
+$$
+
+正則条件のもとで $E_\theta(U_\theta)=0$ となり、次の式も成り立つ。
+
+$$
+\begin{aligned}
+I(\theta)&=\operatorname{Var}_\theta(U_\theta)\\
+         &=-E_\theta\!\left[\frac{\partial^2}{\partial\theta^2}
+             \log f_\theta(X)\right].
+\end{aligned}
+$$
+
+:::
+
+:::question[不偏推定量の分散に対するクラメール・ラオの下限を述べよ]
+
+正則条件のもとで、$\theta$ の不偏推定量 $T$ の分散は
+
+$$
+\operatorname{Var}_\theta(T)\ge\frac{1}{I_n(\theta)}.
+$$
+
+$I_n$ は標本全体のフィッシャー情報量である。独立同分布標本なら、1観測あたりの情報量の $n$ 倍である。
+
+:::
+
+:::question[1変数のデルタ法を用いて、変換後の漸近分散を答えよ]
+
+$\sqrt n(T_n-\theta)\xrightarrow{d}N(0,v)$ とし、$g$ は $\theta$ で微分可能とする。
+
+$$
+\begin{aligned}
+A_n&=\sqrt n\{g(T_n)-g(\theta)\},\\
+A_n&\xrightarrow{d}N\big(0,\{g'(\theta)\}^2v\big).
+\end{aligned}
+$$
+
+$\sqrt n$ を掛けた変換後の極限分散は $\{g'(\theta)\}^2v$ である。$g'(\theta)=0$ では一次の極限が退化する。
 
 :::

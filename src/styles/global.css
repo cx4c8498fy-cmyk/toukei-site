@@ -350,4 +350,6 @@ h1, h2, h3, p, figure { margin: 0; }
 
 @media (max-width: 360px) {
   .header-inner .brand-caption { display: none; }
+  .quiz-question > .reveal-content { padding-inline: .5rem; }
+  .quiz-question .katex-display { padding-inline: .35rem; }
 }

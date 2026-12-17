@@ -10,5 +10,5 @@ export async function getQuizGroups() {
 }
 
 export function questionCount(group: CollectionEntry<'quiz'>) {
-  return group.body?.match(/^:::question\[/gm)?.length ?? 0;
+  return group.body?.match(/^:{3,}question\[/gm)?.length ?? 0;
 }

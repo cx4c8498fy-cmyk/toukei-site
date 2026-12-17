@@ -6,90 +6,167 @@ order: 1
 
 ## 期待値とばらつき
 
-:::question[連続確率変数の条件付き期待値 $E(X\mid X>t)$ を積分で書くには？]
+:::question[連続確率変数の条件付き期待値 $E(X\mid X>t)$ を積分の形で表現せよ]
 
-密度を $f_X$、分布関数を $F_X$ とすると、$P(X>t)>0$ のとき
-$E(X\mid X>t)=\int_t^\infty x f_X(x)\,dx/\{1-F_X(t)\}$ である。条件を満たす部分で積分し、その部分の確率で割る。
-
-:::
-
-:::question[分散が $E(X^2)-\{E(X)\}^2$ になるのはなぜ？]
-
-$\mu=E(X)$ とおくと、$\operatorname{Var}(X)=E((X-\mu)^2)=E(X^2)-2\mu E(X)+\mu^2=E(X^2)-\mu^2$ である。引くのは平均の二乗である。
-
-:::
-
-:::question[共分散を積の期待値で表すには？]
-
-中心化した積を展開する。$\operatorname{Cov}(X,Y)=E((X-E(X))(Y-E(Y)))=E(XY)-E(X)E(Y)$ である。
-
-:::
-
-::::question[和の分散はいつ分散の和になる？]
+密度を $f_X$、分布関数を $F_X$ とする。$P(X>t)>0$ のとき、
 
 $$
-\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)
-\iff \operatorname{Cov}(X,Y)=0
+E(X\mid X>t)
+=\frac{\displaystyle\int_t^\infty x f_X(x)\,dx}
+       {1-F_X(t)}.
 $$
 
-である。和の分散を展開したときの差は $2\operatorname{Cov}(X,Y)$ となる。
+:::
+
+:::question[分散 $\operatorname{Var}(X)$ を期待値で表現せよ]
+
+$\mu=E(X)$ とおく。
+
+$$
+\begin{aligned}
+\operatorname{Var}(X)
+ &= E((X-\mu)^2)\\
+ &= E(X^2)-2\mu E(X)+\mu^2\\
+ &= E(X^2)-\{E(X)\}^2.
+\end{aligned}
+$$
+
+:::
+
+:::question[共分散 $\operatorname{Cov}(X,Y)$ を期待値で表現せよ]
+
+$A=X-E(X)$、$B=Y-E(Y)$ とおく。
+
+$$
+\begin{gathered}
+\operatorname{Cov}(X,Y)=E(AB),\\
+E(AB)=E(XY)-E(X)E(Y).
+\end{gathered}
+$$
+
+:::
+
+::::question[$\operatorname{Var}(X+Y)$ を展開せよ]
+
+$$
+\begin{aligned}
+\operatorname{Var}(X+Y)
+ &=\operatorname{Var}(X)+\operatorname{Var}(Y)\\
+ &\quad +2\operatorname{Cov}(X,Y).
+\end{aligned}
+$$
+
+共分散が $0$ のとき、和の分散は分散の和に等しい。
 
 :::supplement
 
-$Y=-X$ のとき、$\operatorname{Var}(Y)=\operatorname{Var}(X)$、$\operatorname{Cov}(X,Y)=-\operatorname{Var}(X)$ なので、$\operatorname{Var}(X+Y)=0$ である。
+$Y=-X$ のとき、$\sigma_X^2=\operatorname{Var}(X)$ とおくと、$\operatorname{Var}(Y)=\sigma_X^2$、$\operatorname{Cov}(X,Y)=-\sigma_X^2$ となる。
+
+$$
+\begin{aligned}
+\operatorname{Var}(X+Y)
+ &=2\sigma_X^2-2\sigma_X^2\\
+ &=0.
+\end{aligned}
+$$
 
 :::
 
 ::::
 
-:::question[独立同分布の $n$ 個の標本を平均すると、分散はいくつ？]
+:::question[分散 $\sigma^2$ の分布から独立に得た $n$ 個の観測値の標本平均 $\bar X$ の分散を答えよ]
 
-各標本の分散を $\sigma^2$ とすると、$\operatorname{Var}(\bar X)=n\sigma^2/n^2=\sigma^2/n$ である。独立性がなければ共分散項も確認する。
+独立性より共分散項は $0$ である。
+
+$$
+\begin{aligned}
+\operatorname{Var}(\bar X)
+ &=\frac{1}{n^2}\sum_{i=1}^n\operatorname{Var}(X_i)\\
+ &=\frac{n\sigma^2}{n^2}=\frac{\sigma^2}{n}.
+\end{aligned}
+$$
 
 :::
 
-:::question[全分散の公式で、分散はどの2項に分かれる？]
+:::question[全分散の公式を答えよ]
 
 $$
+\begin{aligned}
 \operatorname{Var}(Y)
-=E\{\operatorname{Var}(Y\mid X)\}
-+\operatorname{Var}\{E(Y\mid X)\}.
+ &=E\{\operatorname{Var}(Y\mid X)\}\\
+ &\quad+\operatorname{Var}\{E(Y\mid X)\}.
+\end{aligned}
 $$
 
-条件内のばらつきの平均と、条件付き平均自体のばらつきである。
+第1項は条件ごとの分散の平均、第2項は条件付き平均の分散である。
 
 :::
 
 ## 不等式と収束
 
-:::question[チェビシェフの不等式を述べると？]
+:::question[チェビシェフの不等式を述べよ]
 
-平均 $\mu$、有限の分散 $\sigma^2$ を持つ $X$ について、任意の $\varepsilon>0$ に対して $P(|X-\mu|\ge\varepsilon)\le \sigma^2/\varepsilon^2$ である。$(X-\mu)^2$ にマルコフの不等式を適用する。
+平均 $\mu$、有限の分散 $\sigma^2$ を持つ $X$ に対し、任意の $\varepsilon>0$ について、
+
+$$
+P(|X-\mu|\ge\varepsilon)\le\frac{\sigma^2}{\varepsilon^2}.
+$$
+
+$(X-\mu)^2$ にマルコフの不等式を適用して得られる。
 
 :::
 
-:::question[チェビシェフの不等式で大数の弱法則を示すには？]
+:::question[有限の分散を仮定し、チェビシェフの不等式を用いて大数の弱法則を示せ]
 
-平均 $\mu$、有限の分散 $\sigma^2$ を持つ独立同分布標本では、$P(|\bar X-\mu|\ge\varepsilon)\le\sigma^2/(n\varepsilon^2)\to0$ である。したがって $\bar X$ は $\mu$ に確率収束する。
+平均 $\mu$、分散 $\sigma^2$ の独立同分布標本の標本平均を $\bar X$ とする。任意の $\varepsilon>0$ について、
+
+$$
+\begin{aligned}
+P(|\bar X-\mu|\ge\varepsilon)
+ &\le\frac{\sigma^2}{n\varepsilon^2}\\
+ &\longrightarrow 0\quad(n\to\infty).
+\end{aligned}
+$$
+
+よって $\bar X$ は $\mu$ に確率収束する。
 
 :::
 
 ## 微分と積分
 
-:::question[$xe^{x^2}$ の不定積分は？]
+:::question[$xe^{x^2}$ の不定積分を求めよ]
 
-$(e^{x^2})'=2xe^{x^2}$ なので、$\int xe^{x^2}\,dx=\tfrac12e^{x^2}+C$ である。
+$$
+\int xe^{x^2}\,dx=\frac12 e^{x^2}+C.
+$$
 
-:::
-
-:::question[$e^{-x^2}$ を実数全体で積分すると？]
-
-$\int_{-\infty}^\infty e^{-x^2}\,dx=\sqrt{\pi}$ である。標準正規密度の積分が $1$ である式に $z=\sqrt2 x$ を代入する。
+$(e^{x^2})'=2xe^{x^2}$ を用いる。
 
 :::
 
-:::question[$\arctan x$ の導関数は？]
+:::question[$e^{-x^2}$ の実数全体での積分を求めよ]
 
-$y=\arctan x$ なら $\tan y=x$ なので、$\sec^2 y\,dy/dx=1$ である。したがって $(\arctan x)'=1/(1+x^2)$ である。
+標準正規密度の積分に $z=\sqrt 2 x$ を代入する。
+
+$$
+\begin{aligned}
+1&=\int_{-\infty}^\infty\frac{e^{-z^2/2}}{\sqrt{2\pi}}\,dz\\
+ &=\frac{1}{\sqrt\pi}\int_{-\infty}^\infty e^{-x^2}\,dx.
+\end{aligned}
+$$
+
+したがって、積分値は $\sqrt\pi$ である。
+
+:::
+
+:::question[$\arctan x$ の導関数を求めよ]
+
+$y=\arctan x$ とおき、$\tan y=x$ の両辺を $x$ で微分する。
+
+$$
+\sec^2 y\,\frac{dy}{dx}=1,
+\qquad
+\frac{dy}{dx}=\frac{1}{1+x^2}.
+$$
 
 :::

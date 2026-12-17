@@ -4,32 +4,68 @@ description: 線形単回帰・重回帰の係数、ロジスティック回帰�
 order: 7
 ---
 
-:::question[線形単回帰 $y=ax+b$ の最小二乗係数は？]
+:::question[線形単回帰 $y=ax+b$ の最小二乗推定量を答えよ]
 
-傾きは $a=\sum_i(x_i-\bar x)(y_i-\bar y)/\sum_i(x_i-\bar x)^2$、切片は $b=\bar y-a\bar x$ である。分母が正なら、傾きは相関係数と標準偏差から $r\,s_y/s_x$ とも書ける。
+$x_i$ の平方和 $\sum_i(x_i-\bar x)^2$ が正なら、傾きと切片の推定値は
 
-:::
+$$
+\begin{aligned}
+\hat a&=\frac{\sum_i(x_i-\bar x)(y_i-\bar y)}
+               {\sum_i(x_i-\bar x)^2},\\
+\hat b&=\bar y-\hat a\bar x.
+\end{aligned}
+$$
 
-:::question[重回帰の最小二乗推定量が満たす正規方程式は？]
-
-デザイン行列を $X$ とすると、$X^\top X\hat\beta=X^\top y$ である。残差がデザイン行列の各列に直交する条件である。$X$ が列フルランクなら $\hat\beta=(X^\top X)^{-1}X^\top y$ である。
-
-:::
-
-:::question[ロジスティック回帰は確率を何に変換して線形にする？]
-
-対数オッズ $\log(p/(1-p))$ に変換する。線形予測子を $\eta=\beta_0+\beta^\top x$ とすれば、$p=1/(1+e^{-\eta})$ である。説明変数が1単位増えると、他を固定したオッズは $e^{\beta_j}$ 倍になる。
+相関係数 $r$ と標準偏差 $s_x,s_y$ を使えるとき、傾きは $r\,s_y/s_x$ とも表せる。
 
 :::
 
-:::question[AIC の定義とモデルの選び方は？]
+:::question[重回帰の最小二乗推定量が満たす正規方程式を答えよ]
 
-$\mathrm{AIC}=-2\log L(\hat\theta)+2k$ である。$k$ は推定する自由パラメータ数である。同じデータに当てはめたモデル間で AIC が小さいものを優先する。
+デザイン行列を $X$ とすると、正規方程式は
+
+$$
+X^\top X\hat\beta=X^\top y.
+$$
+
+残差が $X$ の各列に直交することを表す。$X$ が列フルランクなら、
+
+$$
+\hat\beta=(X^\top X)^{-1}X^\top y.
+$$
 
 :::
 
-:::question[KLダイバージェンスを密度で書くと？]
+:::question[ロジスティック回帰で線形予測子に等しくなる確率の変換を答えよ]
 
-$D_{\mathrm{KL}}(p\Vert q)=\int p(x)\log(p(x)/q(x))\,dx$ である。離散分布では和になる。$p$ と $q$ を交換すると一般に値が変わる。
+確率 $p$ を対数オッズに変換する。線形予測子を $\eta=\beta_0+\beta^\top x$ とすると、
+
+$$
+\log\frac{p}{1-p}=\eta,
+\qquad
+p=\frac{1}{1+e^{-\eta}}.
+$$
+
+他の変数を固定して第 $j$ 説明変数を1単位増やすと、オッズは $e^{\beta_j}$ 倍になる。
+
+:::
+
+:::question[AIC の定義と、AIC によるモデルの選び方を述べよ]
+
+$$
+\mathrm{AIC}=-2\log L(\hat\theta)+2k.
+$$
+
+$L(\hat\theta)$ は最大尤度、$k$ は自由パラメータ数である。同じデータに当てはめたモデルのうち、AIC が小さいモデルを選ぶ。
+
+:::
+
+:::question[KLダイバージェンスを密度関数の積分の形で表現せよ]
+
+$$
+D_{\mathrm{KL}}(p\Vert q)=\int p(x)\log\frac{p(x)}{q(x)}\,dx.
+$$
+
+離散分布では対応する和をとる。$p$ と $q$ を交換すると一般に値が変わる。
 
 :::
